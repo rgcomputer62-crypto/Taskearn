@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1,viewport-fit=cover"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black"/>
+<meta name="theme-color" content="#06080f"/>
+<title>TaskEarn Pro</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --app-h:100vh;
+  --bg:#06080f;--bg2:#0a0f1e;
+  --s1:#0d1220;--s2:#111828;--s3:#172035;--s4:#1e2a42;--s5:#263352;
+  --bd:#1e2d4a;--bd2:#263a5e;--bd3:#2f4570;
+  --blue:#1447e6;--blue2:#1d6eff;--blue3:#4d8fff;--blue4:#a3c4ff;
+  --blueg:rgba(29,110,255,.25);
+  --teal:#0d9488;--teal2:#14b8a6;--teal3:#5eead4;
+  --green:#15803d;--green2:#16a34a;--green3:#22c55e;--green4:#86efac;
+  --amber:#b45309;--amber2:#d97706;--amber3:#f59e0b;--amber4:#fcd34d;
+  --red:#b91c1c;--red2:#dc2626;--red3:#f87171;--red4:#fca5a5;
+  --purple:#6d28d9;--purple2:#7c3aed;--purple3:#a78bfa;
+  --text:#e8f0fe;--t2:#8ba3cc;--t3:#4a6080;--t4:#2a3a55;
+  --r:16px;--r2:12px;--r3:8px;--r4:5px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{height:100%;height:-webkit-fill-available;}
+body{
+  min-height:100vh;min-height:-webkit-fill-available;min-height:var(--app-h);
+  background:var(--bg);font-family:'Outfit',sans-serif;color:var(--text);
+  overflow:hidden;position:fixed;width:100%;top:0;left:0;
+}
+button,input,select,textarea{font-family:'Outfit',sans-serif;}
+::-webkit-scrollbar{width:3px;}::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:2px;}
+
+/* ── SCREENS ── */
+.scr{display:none;height:var(--app-h);flex-direction:column;overflow:hidden;background:var(--bg);}
+.scr.on{display:flex;animation:fadeUp .4s cubic-bezier(.22,1,.36,1);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── SPLASH ── */
+#splash{justify-content:center;align-items:center;
+  background:radial-gradient(ellipse 120% 80% at 50% 10%,rgba(29,110,255,.2) 0%,transparent 60%),
+             radial-gradient(ellipse 80% 60% at 80% 100%,rgba(109,40,217,.12) 0%,transparent 55%),var(--bg);}
+.splash-logo{width:88px;height:88px;border-radius:26px;background:linear-gradient(135deg,var(--blue2),var(--blue));
+  display:flex;align-items:center;justify-content:center;font-size:40px;
+  box-shadow:0 0 60px var(--blueg);margin-bottom:20px;animation:spl-pulse 2s ease-in-out infinite;}
+@keyframes spl-pulse{0%,100%{box-shadow:0 0 60px var(--blueg);}50%{box-shadow:0 0 100px rgba(29,110,255,.55);}}
+.splash-title{font-size:32px;font-weight:900;letter-spacing:-1px;margin-bottom:6px;}
+.splash-title span{background:linear-gradient(90deg,var(--blue2),var(--blue3),var(--teal2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.splash-sub{font-size:14px;color:var(--t2);margin-bottom:40px;}
+.splash-loader{width:180px;height:3px;background:var(--s4);border-radius:2px;overflow:hidden;}
+.splash-loader-fill{height:100%;background:linear-gradient(90deg,var(--blue2),var(--teal2));border-radius:2px;animation:spl-load 2.4s ease forwards;}
+@keyframes spl-load{from{width:0%;}to{width:100%;}}
+
+/* ── AUTH ── */
+#auth{justify-content:flex-start;overflow-y:auto;
+  background:radial-gradient(ellipse 100% 50% at 50% 0%,rgba(29,110,255,.15) 0%,transparent 55%),var(--bg);
+  padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);}
+.auth-inner{padding:40px 22px 30px;width:100%;max-width:440px;margin:0 auto;}
+.auth-logo-row{display:flex;align-items:center;gap:12px;margin-bottom:32px;}
+.auth-logo-ico{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--blue2),var(--blue));
+  display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 0 24px var(--blueg);}
+.auth-logo-row h1{font-size:22px;font-weight:800;letter-spacing:-.4px;}
+.auth-logo-row h1 span{color:var(--blue3);}
+.auth-card{background:var(--s1);border:1px solid var(--bd);border-radius:22px;padding:28px 22px;
+  box-shadow:0 24px 64px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.03);}
+.auth-card h2{font-size:20px;font-weight:800;margin-bottom:4px;}
+.auth-card .sub{font-size:13px;color:var(--t2);margin-bottom:24px;line-height:1.5;}
+.fld{margin-bottom:14px;}
+.fld label{display:block;font-size:10.5px;font-weight:700;color:var(--t3);margin-bottom:5px;letter-spacing:.9px;text-transform:uppercase;}
+.fld input,.fld select,.fld textarea{width:100%;padding:12px 14px;background:var(--s2);border:1.5px solid var(--bd);
+  border-radius:var(--r3);color:var(--text);font-size:14px;outline:none;transition:border .2s,box-shadow .2s;}
+.fld input::placeholder,.fld textarea::placeholder{color:var(--t4);}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--blue3);box-shadow:0 0 0 3px var(--blueg);}
+.fld .hint{font-size:11px;color:var(--t3);margin-top:4px;}
+.btn-primary{width:100%;padding:14px;background:linear-gradient(135deg,var(--blue2),var(--blue));
+  border:none;border-radius:var(--r2);color:#fff;font-size:15px;font-weight:700;
+  cursor:pointer;transition:opacity .2s,transform .1s,box-shadow .2s;
+  box-shadow:0 4px 28px var(--blueg);margin-top:6px;}
+.btn-primary:hover{opacity:.92;box-shadow:0 6px 36px rgba(29,110,255,.45);}
+.btn-primary:active{transform:scale(.98);}
+.btn-primary:disabled{opacity:.45;cursor:not-allowed;transform:none;}
+.auth-switch{text-align:center;margin-top:16px;font-size:13px;color:var(--t2);}
+.auth-switch a{color:var(--blue3);cursor:pointer;font-weight:600;}
+.anote{display:none;margin-top:12px;padding:10px 13px;border-radius:var(--r3);font-size:13px;text-align:center;}
+.anote.ok{background:rgba(22,163,74,.1);border:1px solid rgba(22,163,74,.22);color:var(--green3);display:block;}
+.anote.err{background:rgba(220,38,38,.1);border:1px solid rgba(220,38,38,.22);color:var(--red3);display:block;}
+.anote.warn{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.22);color:var(--amber3);display:block;}
+
+/* ── TOS ── */
+.tos-ovl{display:none;position:fixed;inset:0;z-index:900;background:rgba(0,0,0,.9);backdrop-filter:blur(8px);align-items:flex-end;justify-content:center;}
+.tos-ovl.on{display:flex;}
+.tos-box{background:var(--s1);border:1px solid var(--bd2);border-radius:24px 24px 0 0;
+  padding:28px 22px 34px;width:100%;max-width:480px;animation:slideUp .35s cubic-bezier(.22,1,.36,1);max-height:88vh;overflow-y:auto;}
+@keyframes slideUp{from{transform:translateY(100%);}to{transform:translateY(0);}}
+.tos-handle{width:32px;height:4px;background:var(--bd2);border-radius:2px;margin:0 auto 18px;}
+.tos-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(220,38,38,.12);border:1px solid rgba(220,38,38,.28);
+  color:var(--red3);padding:5px 12px;border-radius:100px;font-size:12px;font-weight:700;margin-bottom:14px;}
+.tos-box h2{font-size:18px;font-weight:800;margin-bottom:12px;}
+.tos-rule{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd);font-size:13px;color:var(--t2);line-height:1.6;}
+.tos-rule:last-of-type{border-bottom:none;}
+.tos-rule .ri{font-size:18px;flex-shrink:0;margin-top:1px;}
+.tos-rule strong{color:var(--text);}
+.tos-agree{display:flex;align-items:center;gap:10px;margin:16px 0 14px;padding:12px;background:var(--s2);border:1px solid var(--bd);border-radius:var(--r2);cursor:pointer;}
+.tos-agree input[type=checkbox]{width:18px;height:18px;cursor:pointer;accent-color:var(--blue2);}
+.tos-agree span{font-size:13px;color:var(--t2);}
+
+/* ── APP SHELL ── */
+#app{background:var(--bg);}
+.status-bar{background:linear-gradient(135deg,#06101f,#091628);border-bottom:1px solid var(--bd);
+  padding:10px 16px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;
+  padding-top:calc(10px + env(safe-area-inset-top,0px));}
+.sb-left{display:flex;align-items:center;gap:8px;}
+.sb-logo{font-size:14px;font-weight:800;color:var(--blue3);}
+.sb-shield{display:flex;align-items:center;gap:4px;background:rgba(22,163,74,.1);border:1px solid rgba(22,163,74,.22);
+  color:var(--green3);padding:3px 8px;border-radius:100px;font-size:10.5px;font-weight:600;}
+.sb-shield.unsafe{background:rgba(220,38,38,.1);border-color:rgba(220,38,38,.22);color:var(--red3);}
+.sb-bal{font-size:16px;font-weight:800;font-family:'JetBrains Mono',monospace;color:var(--text);}
+.sb-bal .label{font-size:9.5px;font-weight:600;color:var(--t3);letter-spacing:.5px;text-transform:uppercase;display:block;line-height:1;margin-bottom:2px;}
+.bnav{display:flex;background:var(--s1);border-top:1px solid var(--bd);flex-shrink:0;position:relative;z-index:10;padding-bottom:env(safe-area-inset-bottom,0px);}
+.bni{flex:1;display:flex;flex-direction:column;align-items:center;padding:9px 4px 10px;cursor:pointer;gap:3px;
+  color:var(--t3);font-size:10px;font-weight:600;border-top:2px solid transparent;transition:all .2s;user-select:none;}
+.bni .ico{font-size:20px;transition:transform .2s;}
+.bni:hover .ico{transform:translateY(-2px);}
+.bni.on{color:var(--blue3);border-top-color:var(--blue3);}
+.bni.on .ico{transform:translateY(-2px);}
+.tcontent{flex:1;overflow-y:auto;padding-bottom:8px;}
+
+/* ── DASHBOARD ── */
+.dash-hero{position:relative;overflow:hidden;padding:20px 18px 18px;
+  background:linear-gradient(155deg,#060f2a 0%,#0a1840 35%,#0e2260 65%,#0d1a50 100%);}
+.dash-hero::before{content:'';position:absolute;inset:0;
+  background-image:radial-gradient(1.5px 1.5px at 8% 18%,rgba(255,255,255,.09) 0%,transparent 100%),
+    radial-gradient(1px 1px at 28% 58%,rgba(255,255,255,.06) 0%,transparent 100%),
+    radial-gradient(1.5px 1.5px at 52% 12%,rgba(255,255,255,.08) 0%,transparent 100%),
+    radial-gradient(1.5px 1.5px at 72% 68%,rgba(255,255,255,.07) 0%,transparent 100%);
+  background-size:90px 90px,110px 110px,70px 70px,100px 100px;}
+.dash-hero::after{content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.013) 0,transparent 1px,transparent 34px),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.013) 0,transparent 1px,transparent 34px);}
+.dash-hero>*{position:relative;z-index:1;}
+.dh-row{display:flex;justify-content:space-between;align-items:flex-start;}
+.dh-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:4px;}
+.dh-balance{font-size:40px;font-weight:900;font-family:'JetBrains Mono',monospace;letter-spacing:-1.5px;line-height:1;}
+.dh-balance .dc{font-size:24px;opacity:.8;}
+.dh-sub{font-size:11px;color:rgba(255,255,255,.4);margin-top:3px;}
+.security-chip{display:flex;align-items:center;gap:5px;background:rgba(22,163,74,.12);border:1px solid rgba(22,163,74,.25);
+  color:var(--green3);padding:6px 10px;border-radius:100px;font-size:11px;font-weight:700;}
+.security-chip.unsafe{background:rgba(220,38,38,.12);border-color:rgba(220,38,38,.28);color:var(--red3);}
+.withdraw-bar{margin-top:16px;}
+.wd-progress-label{display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,.45);margin-bottom:6px;}
+.wd-progress-track{background:rgba(255,255,255,.1);border-radius:100px;height:6px;overflow:hidden;}
+.wd-progress-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--blue2),var(--teal2));transition:width .6s ease;box-shadow:0 0 10px rgba(29,110,255,.5);}
+.dh-actions{display:flex;gap:9px;margin-top:14px;}
+.btn-wd-main{flex:1;padding:12px;border-radius:var(--r2);font-size:14px;font-weight:700;cursor:pointer;border:none;transition:all .2s;}
+.btn-wd-main.enabled{background:linear-gradient(135deg,var(--green2),var(--green));color:#fff;box-shadow:0 4px 20px rgba(22,163,74,.4);}
+.btn-wd-main.disabled{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.3);cursor:not-allowed;}
+.btn-tasks-main{flex:1;padding:12px;border-radius:var(--r2);font-size:14px;font-weight:700;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;cursor:pointer;transition:all .2s;}
+.btn-tasks-main:hover{background:rgba(255,255,255,.18);}
+
+/* ── PAYMENT STATUS TRACKER ── */
+.pst-card{margin:14px 13px 0;background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;}
+.pst-header{padding:12px 14px 10px;display:flex;align-items:center;justify-content:space-between;}
+.pst-title{font-size:13px;font-weight:700;}
+.pst-stages{display:flex;padding:0 14px 14px;gap:0;position:relative;}
+.pst-stages::before{content:'';position:absolute;top:12px;left:calc(14px + 12px);right:calc(14px + 12px);height:2px;background:var(--s4);z-index:0;}
+.pst-line{position:absolute;top:12px;left:calc(14px + 12px);height:2px;background:linear-gradient(90deg,var(--blue2),var(--teal2));z-index:1;transition:width .6s ease;}
+.pst-step{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;position:relative;z-index:2;}
+.pst-dot{width:24px;height:24px;border-radius:50%;border:2px solid var(--bd2);background:var(--s2);
+  display:flex;align-items:center;justify-content:center;font-size:10px;transition:all .35s;}
+.pst-dot.active{border-color:var(--blue2);background:var(--blue2);box-shadow:0 0 12px var(--blueg);}
+.pst-dot.done{border-color:var(--green2);background:var(--green2);box-shadow:0 0 12px rgba(22,163,74,.4);}
+.pst-dot.processing{border-color:var(--amber2);background:var(--amber2);box-shadow:0 0 12px rgba(217,119,6,.4);}
+.pst-slabel{font-size:9px;font-weight:700;color:var(--t3);letter-spacing:.4px;text-transform:uppercase;text-align:center;}
+.pst-slabel.active{color:var(--blue3);}
+.pst-slabel.done{color:var(--green3);}
+.pst-slabel.processing{color:var(--amber3);}
+.pst-req-id{padding:0 14px 12px;font-size:10.5px;color:var(--t3);font-family:'JetBrains Mono',monospace;}
+
+/* ── PAYMENT RECEIPT CARD (Success) ── */
+.receipt-card{
+  margin:14px 13px 0;
+  background:linear-gradient(135deg,#051a0d,#073d1a,#05260f);
+  border:1px solid rgba(22,163,74,.35);border-radius:var(--r);overflow:hidden;
+  position:relative;
+}
+.receipt-card::before{content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(45deg,rgba(22,163,74,.04) 0,transparent 1px,transparent 18px),
+             repeating-linear-gradient(-45deg,rgba(22,163,74,.04) 0,transparent 1px,transparent 18px);}
+.receipt-card>*{position:relative;z-index:1;}
+.receipt-top{padding:18px 18px 14px;border-bottom:1px dashed rgba(22,163,74,.25);}
+.receipt-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(22,163,74,.15);border:1px solid rgba(22,163,74,.3);
+  color:var(--green3);padding:4px 10px;border-radius:100px;font-size:11px;font-weight:700;margin-bottom:10px;}
+.receipt-amount{font-size:42px;font-weight:900;font-family:'JetBrains Mono',monospace;color:var(--green3);
+  text-shadow:0 0 30px rgba(34,197,94,.35);line-height:1;margin-bottom:4px;}
+.receipt-amount .rc{font-size:24px;}
+.receipt-label{font-size:12px;color:rgba(22,163,74,.6);}
+.receipt-details{padding:14px 18px;}
+.receipt-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid rgba(22,163,74,.1);}
+.receipt-row:last-child{border-bottom:none;}
+.rr-key{font-size:12px;color:rgba(255,255,255,.45);}
+.rr-val{font-size:12.5px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--green4);}
+.receipt-actions{padding:0 18px 18px;display:flex;gap:9px;}
+.btn-share-wa{flex:1;padding:11px;border-radius:var(--r2);border:none;font-size:13px;font-weight:700;cursor:pointer;
+  background:linear-gradient(135deg,#128c7e,#25d366);color:#fff;box-shadow:0 3px 16px rgba(37,211,102,.3);transition:all .2s;}
+.btn-share-wa:hover{opacity:.9;}
+.btn-share-tg{flex:1;padding:11px;border-radius:var(--r2);border:none;font-size:13px;font-weight:700;cursor:pointer;
+  background:linear-gradient(135deg,#0077b5,#229ed9);color:#fff;box-shadow:0 3px 16px rgba(34,158,217,.3);transition:all .2s;}
+.btn-share-tg:hover{opacity:.9;}
+
+/* ── AD BANNER SLOT ── */
+.ad-banner-slot{margin:12px 13px 0;min-height:60px;background:var(--s2);border:1px dashed var(--bd2);
+  border-radius:var(--r2);display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.ad-banner-slot .ad-placeholder{font-size:11px;color:var(--t4);letter-spacing:.8px;text-transform:uppercase;}
+
+/* ── INTERSTITIAL AD OVERLAY ── */
+.intad-ovl{display:none;position:fixed;inset:0;z-index:600;background:rgba(0,0,0,.95);backdrop-filter:blur(4px);
+  align-items:center;justify-content:center;flex-direction:column;}
+.intad-ovl.on{display:flex;}
+.intad-box{width:90%;max-width:360px;background:var(--s1);border:1px solid var(--bd2);border-radius:20px;
+  overflow:hidden;text-align:center;}
+.intad-top{background:linear-gradient(135deg,var(--s3),var(--s4));padding:24px;min-height:200px;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;}
+.intad-top .iad-ico{font-size:56px;}
+.intad-top p{font-size:13px;color:var(--t2);}
+.intad-bottom{padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.intad-timer{font-size:12px;color:var(--t3);font-family:'JetBrains Mono',monospace;}
+.btn-close-ad{padding:9px 18px;background:var(--blue2);border:none;border-radius:var(--r3);color:#fff;font-size:13px;font-weight:700;cursor:pointer;}
+.btn-close-ad:disabled{opacity:.4;cursor:not-allowed;}
+
+/* ── STATS ROW ── */
+.stats-row{display:flex;gap:8px;margin:14px 13px 0;}
+.stat-c{flex:1;background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:12px 10px;text-align:center;}
+.stat-c .sv{font-size:16px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--blue3);}
+.stat-c .sl{font-size:10px;color:var(--t3);margin-top:2px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;}
+
+/* ── SECURITY SECTION ── */
+.sec-section{margin:12px 13px 0;}
+.sec-title{font-size:12px;font-weight:700;color:var(--t3);letter-spacing:.8px;text-transform:uppercase;padding:10px 0 8px;}
+.sec-card{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;}
+.sec-item{display:flex;align-items:center;gap:12px;padding:13px 15px;border-bottom:1px solid var(--bd);}
+.sec-item:last-child{border-bottom:none;}
+.sec-ico{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.sec-ico.ok{background:rgba(22,163,74,.1);border:1px solid rgba(22,163,74,.18);}
+.sec-ico.warn{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.18);}
+.sec-ico.err{background:rgba(220,38,38,.1);border:1px solid rgba(220,38,38,.18);}
+.sec-info{flex:1;}
+.sec-lb{font-size:13px;font-weight:700;}
+.sec-sub{font-size:11px;color:var(--t3);margin-top:1px;}
+.sec-status{font-size:11px;font-weight:700;}
+.sec-status.ok{color:var(--green3);}
+.sec-status.warn{color:var(--amber3);}
+.sec-status.err{color:var(--red3);}
+
+/* ── TASKS TAB ── */
+.task-header{padding:16px 15px 10px;display:flex;justify-content:space-between;align-items:center;}
+.task-header h2{font-size:15.5px;font-weight:800;}
+.task-header .earn-rate{background:var(--s3);border:1px solid var(--bd2);border-radius:100px;
+  padding:4px 11px;font-size:11.5px;font-family:'JetBrains Mono',monospace;color:var(--blue3);font-weight:600;}
+.vpn-block{margin:0 13px 12px;background:rgba(220,38,38,.1);border:1px solid rgba(220,38,38,.25);border-radius:var(--r);padding:16px;text-align:center;}
+.vpn-block .vb-ico{font-size:36px;margin-bottom:10px;}
+.vpn-block .vb-title{font-size:15px;font-weight:800;color:var(--red3);margin-bottom:5px;}
+.vpn-block .vb-sub{font-size:12.5px;color:var(--t2);line-height:1.6;}
+.lockout-bar{margin:0 13px 10px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.25);
+  border-radius:var(--r2);padding:12px 14px;display:flex;align-items:center;gap:10px;}
+.lockout-bar .lt{font-size:13px;font-weight:700;color:var(--amber3);}
+.lockout-bar .lc{font-size:15px;font-weight:800;font-family:'JetBrains Mono',monospace;color:var(--amber3);}
+.task-card{margin:0 13px 10px;background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;transition:border-color .2s,box-shadow .2s;}
+.task-card:hover{border-color:rgba(29,110,255,.35);box-shadow:0 4px 22px rgba(29,110,255,.1);}
+.tc-main{padding:14px 14px 12px;}
+.tc-top{display:flex;align-items:center;gap:13px;margin-bottom:11px;}
+.tc-thumb{width:52px;height:52px;border-radius:12px;flex-shrink:0;background:linear-gradient(135deg,#080e28,#101e50);
+  border:1px solid rgba(29,110,255,.22);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.tc-thumb::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 60% 30%,rgba(77,143,255,.2),transparent 65%);}
+.watch-btn{position:relative;z-index:1;width:30px;height:30px;border-radius:50%;background:var(--blue2);
+  border:none;color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:all .2s;box-shadow:0 0 14px var(--blueg);}
+.watch-btn:hover{background:var(--blue3);transform:scale(1.1);}
+.watch-btn:disabled{background:var(--t4);cursor:not-allowed;transform:none;box-shadow:none;}
+.watch-btn.running{background:var(--amber2);box-shadow:0 0 14px rgba(217,119,6,.4);}
+.watch-btn.done{background:var(--green2);box-shadow:0 0 14px rgba(22,163,74,.4);}
+.tc-info{flex:1;}
+.tc-reward{font-size:16px;font-weight:800;font-family:'JetBrains Mono',monospace;color:var(--blue3);}
+.tc-meta{display:flex;gap:5px;margin-top:3px;flex-wrap:wrap;}
+.tc-badge{background:var(--s3);border:1px solid var(--bd2);border-radius:4px;padding:1.5px 7px;font-size:10.5px;color:var(--t2);font-weight:500;}
+.tc-status{font-size:10.5px;color:var(--t3);flex-shrink:0;}
+.tc-status.running{color:var(--amber3);}
+.tc-status.done{color:var(--green3);}
+.tc-timer{padding:0 14px 12px;}
+.timer-track{background:var(--s3);border-radius:100px;height:4px;overflow:hidden;}
+.timer-fill{height:100%;border-radius:100px;width:0%;background:linear-gradient(90deg,var(--blue2),var(--teal2));transition:width .5s linear;box-shadow:0 0 7px var(--blueg);}
+.timer-fill.done{background:linear-gradient(90deg,var(--green2),var(--green3));box-shadow:0 0 7px rgba(22,163,74,.4);}
+.timer-label{font-size:10px;color:var(--t3);margin-top:4px;font-family:'JetBrains Mono',monospace;}
+.autoclicker-warn{margin:0 13px 10px;background:rgba(220,38,38,.1);border:1px solid rgba(220,38,38,.25);
+  border-radius:var(--r2);padding:11px 14px;font-size:12.5px;color:var(--red3);display:none;align-items:center;gap:8px;}
+.autoclicker-warn.show{display:flex;}
+
+/* ── HISTORY TAB ── */
+.h-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:55px 20px;color:var(--t3);gap:10px;text-align:center;}
+.h-empty .hico{font-size:40px;opacity:.25;}
+.h-item{margin:0 13px 8px;background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:13px 14px;display:flex;align-items:center;gap:13px;}
+.hi-ico{width:36px;height:36px;border-radius:9px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:16px;}
+.hi-ico.task{background:rgba(29,110,255,.08);border:1px solid rgba(29,110,255,.18);}
+.hi-ico.wd{background:rgba(22,163,74,.08);border:1px solid rgba(22,163,74,.18);}
+.hi-info{flex:1;}
+.hi-type{font-size:13px;font-weight:700;}
+.hi-dt{font-size:10.5px;color:var(--t3);margin-top:2px;}
+.hi-amt{font-size:14px;font-weight:700;font-family:'JetBrains Mono',monospace;}
+.hi-amt.earn{color:var(--green3);}
+.hi-amt.wd{color:var(--amber3);}
+
+/* ── PROFILE TAB ── */
+.prof-hero{position:relative;overflow:hidden;padding:24px 18px 20px;background:linear-gradient(155deg,#06101f,#0a1840,#0d1a50);text-align:center;}
+.prof-hero::after{content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.011) 0,transparent 1px,transparent 34px),
+             repeating-linear-gradient(90deg,rgba(255,255,255,.011) 0,transparent 1px,transparent 34px);}
+.prof-hero>*{position:relative;z-index:1;}
+.pav{width:70px;height:70px;border-radius:50%;margin:0 auto 10px;background:linear-gradient(135deg,var(--blue2),var(--blue));
+  display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 0 0 4px rgba(255,255,255,.07);}
+.pname{font-size:17px;font-weight:800;margin-bottom:2px;}
+.pemail{font-size:12px;color:rgba(255,255,255,.5);margin-bottom:8px;}
+.upi-chip{display:inline-flex;align-items:center;gap:5px;background:rgba(29,110,255,.15);border:1px solid rgba(29,110,255,.3);
+  color:var(--blue3);padding:5px 12px;border-radius:100px;font-size:11.5px;font-weight:600;}
+.prof-stats{display:flex;gap:8px;margin:14px 13px;}
+.ps-card{flex:1;background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:12px 8px;text-align:center;}
+.ps-card .pv{font-size:15px;font-weight:800;font-family:'JetBrains Mono',monospace;color:var(--blue3);}
+.ps-card .pl{font-size:9.5px;color:var(--t3);margin-top:2px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;}
+.prof-section{margin:0 13px 12px;}
+.section-title{font-size:12px;font-weight:700;color:var(--t3);letter-spacing:.8px;text-transform:uppercase;padding:8px 0;}
+.prof-card{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;}
+.prof-row{display:flex;align-items:center;justify-content:space-between;padding:13px 15px;border-bottom:1px solid var(--bd);}
+.prof-row:last-child{border-bottom:none;}
+.pr-label{font-size:13px;color:var(--t2);}
+.pr-value{font-size:13px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--text);}
+.pr-value.good{color:var(--green3);}
+.pr-value.bad{color:var(--red3);}
+
+/* ── WITHDRAW MODAL ── */
+.ovl{display:none;position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.82);backdrop-filter:blur(7px);align-items:flex-end;justify-content:center;}
+.ovl.on{display:flex;}
+.mdl{background:var(--s1);border:1px solid var(--bd);border-radius:22px 22px 0 0;padding:24px 20px 32px;width:100%;max-width:480px;
+  animation:slideUp .33s cubic-bezier(.22,1,.36,1);max-height:90vh;overflow-y:auto;}
+.mdl::-webkit-scrollbar{width:3px;}
+.mdl-h{width:32px;height:4px;background:var(--bd2);border-radius:2px;margin:0 auto 18px;}
+.mdl h3{font-size:16.5px;font-weight:800;margin-bottom:5px;}
+.mdl .msub{font-size:12.5px;color:var(--t2);margin-bottom:16px;line-height:1.5;}
+.mdl-acts{display:flex;gap:9px;margin-top:14px;}
+.btn-ghost{flex:1;padding:12px;background:none;border:1.5px solid var(--bd2);border-radius:var(--r2);color:var(--t2);font-size:13.5px;font-weight:600;cursor:pointer;transition:border-color .2s;}
+.btn-ghost:hover{border-color:var(--t2);}
+.mdl .btn-primary{margin-top:0;flex:2;}
+.ms-wrap{text-align:center;padding:12px 0 4px;}
+.ms-ico{font-size:54px;margin-bottom:13px;}
+.ms-wrap h3{font-size:17px;margin-bottom:8px;}
+.ms-wrap p{font-size:12.5px;color:var(--t2);line-height:1.65;margin-bottom:16px;}
+
+/* ── NOTIFICATION BUBBLE ── */
+.notif-bubble{
+  position:fixed;top:60px;left:50%;transform:translateX(-50%);z-index:650;
+  display:none;width:90%;max-width:360px;
+  background:linear-gradient(135deg,#051a0d,#073d1a);border:1px solid rgba(22,163,74,.4);
+  border-radius:18px;padding:16px 18px;box-shadow:0 8px 32px rgba(0,0,0,.6);
+  animation:notifDrop .4s cubic-bezier(.22,1,.36,1);
+}
+.notif-bubble.show{display:flex;align-items:flex-start;gap:12px;}
+@keyframes notifDrop{from{opacity:0;transform:translateX(-50%) translateY(-20px);}to{opacity:1;transform:translateX(-50%) translateY(0);}}
+.nb-ico{font-size:28px;flex-shrink:0;}
+.nb-info{flex:1;}
+.nb-title{font-size:13.5px;font-weight:800;color:var(--green3);margin-bottom:3px;}
+.nb-body{font-size:12px;color:var(--t2);line-height:1.5;}
+.nb-close{font-size:16px;color:var(--t3);cursor:pointer;padding:2px;}
+
+/* ── ADMIN PANEL ── */
+#admin{background:var(--bg2);overflow-y:auto;}
+.admin-top{background:linear-gradient(135deg,#06101f,#0a1840);padding:20px 18px 16px;
+  padding-top:calc(20px + env(safe-area-inset-top,0px));border-bottom:1px solid var(--bd);flex-shrink:0;}
+.admin-top-row{display:flex;align-items:center;justify-content:space-between;}
+.admin-top h1{font-size:20px;font-weight:900;display:flex;align-items:center;gap:8px;}
+.admin-logout{padding:6px 14px;background:rgba(220,38,38,.12);border:1px solid rgba(220,38,38,.25);
+  border-radius:var(--r3);color:var(--red3);font-size:12.5px;font-weight:600;cursor:pointer;}
+.admin-stats-row{display:flex;gap:8px;margin-top:14px;}
+.admin-stat{flex:1;background:rgba(255,255,255,.04);border:1px solid var(--bd);border-radius:var(--r2);padding:10px 8px;text-align:center;}
+.admin-stat .asv{font-size:15px;font-weight:800;font-family:'JetBrains Mono',monospace;color:var(--blue3);}
+.admin-stat .asl{font-size:10px;color:var(--t3);margin-top:2px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;}
+.admin-tabs{display:flex;background:var(--s2);margin:14px 14px 0;border-radius:var(--r2);padding:3px;gap:3px;flex-wrap:wrap;}
+.admin-tab{flex:1;min-width:60px;padding:8px 4px;border:none;background:none;color:var(--t2);font-size:12px;font-weight:600;cursor:pointer;border-radius:var(--r3);transition:all .2s;white-space:nowrap;}
+.admin-tab.on{background:var(--s4);color:var(--text);}
+.admin-section{padding:14px 14px 0;}
+
+/* REQUEST CARDS */
+.req-card{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);margin-bottom:10px;overflow:hidden;}
+.req-card-top{padding:14px 14px 10px;}
+.req-user-row{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px;}
+.req-user-info .run{font-size:14.5px;font-weight:800;}
+.req-user-info .rue{font-size:11.5px;color:var(--t2);margin-top:2px;}
+.req-user-info .ruu{font-size:11px;color:var(--t3);margin-top:2px;font-family:'JetBrains Mono',monospace;}
+.req-amt{font-size:20px;font-weight:900;font-family:'JetBrains Mono',monospace;color:var(--blue3);}
+.req-status{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:100px;font-size:11px;font-weight:700;margin-bottom:10px;}
+.sts-pending{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.28);color:var(--amber3);}
+.sts-processing{background:rgba(29,110,255,.12);border:1px solid rgba(29,110,255,.28);color:var(--blue3);}
+.sts-approved{background:rgba(22,163,74,.1);border:1px solid rgba(22,163,74,.25);color:var(--green3);}
+.sts-rejected{background:rgba(220,38,38,.1);border:1px solid rgba(220,38,38,.25);color:var(--red3);}
+
+/* SECURITY SUMMARY (pre-payment fraud report) */
+.fraud-summary{background:var(--s2);border-top:1px solid var(--bd);padding:12px 14px;}
+.fs-title{font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--t3);margin-bottom:10px;}
+.fraud-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.fg-item{}
+.fg-label{font-size:10px;color:var(--t3);font-weight:600;letter-spacing:.5px;text-transform:uppercase;}
+.fg-val{font-size:13px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--text);margin-top:2px;}
+.fg-val.ok{color:var(--green3);}
+.fg-val.warn{color:var(--amber3);}
+.fg-val.bad{color:var(--red3);}
+.fraud-risk-bar{margin-top:10px;}
+.frb-label{display:flex;justify-content:space-between;font-size:11px;color:var(--t3);margin-bottom:4px;}
+.frb-track{background:var(--s4);border-radius:100px;height:6px;overflow:hidden;}
+.frb-fill{height:100%;border-radius:100px;transition:width .4s ease;}
+.frb-fill.low{background:var(--green3);}
+.frb-fill.med{background:var(--amber3);}
+.frb-fill.high{background:var(--red3);}
+/* device dupe warning */
+.dupe-warn{margin-top:8px;padding:8px 10px;background:rgba(220,38,38,.08);border:1px solid rgba(220,38,38,.2);
+  border-radius:var(--r3);font-size:11.5px;color:var(--red3);}
+
+.req-actions{display:flex;gap:8px;padding:12px 14px;background:var(--s2);border-top:1px solid var(--bd);}
+.btn-approve{flex:1;padding:11px;border-radius:var(--r2);border:none;font-size:13px;font-weight:700;cursor:pointer;
+  background:linear-gradient(135deg,var(--green2),var(--green));color:#fff;box-shadow:0 3px 16px rgba(22,163,74,.3);transition:all .2s;}
+.btn-approve:hover{opacity:.9;}
+.btn-approve:disabled{opacity:.4;cursor:not-allowed;}
+.btn-processing{flex:1;padding:11px;border-radius:var(--r2);border:1px solid rgba(29,110,255,.3);font-size:13px;font-weight:700;cursor:pointer;
+  background:rgba(29,110,255,.12);color:var(--blue3);transition:all .2s;}
+.btn-processing:hover{background:rgba(29,110,255,.22);}
+.btn-processing:disabled{opacity:.4;cursor:not-allowed;}
+.btn-reject{flex:1;padding:11px;border-radius:var(--r2);border:1px solid rgba(220,38,38,.28);font-size:13px;font-weight:700;cursor:pointer;
+  background:rgba(220,38,38,.12);color:var(--red3);transition:all .2s;}
+.btn-reject:hover{background:rgba(220,38,38,.22);}
+.btn-reject:disabled{opacity:.4;cursor:not-allowed;}
+
+/* PAYMENT LOG */
+.pay-item{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:13px 14px;margin-bottom:8px;}
+.pay-item .pi-row{display:flex;justify-content:space-between;align-items:flex-start;}
+.pay-item .pi-name{font-size:13.5px;font-weight:700;}
+.pay-item .pi-upi{font-size:11.5px;color:var(--t2);margin-top:2px;font-family:'JetBrains Mono',monospace;}
+.pay-item .pi-dt{font-size:10.5px;color:var(--t3);margin-top:2px;}
+.pay-item .pi-amt{font-size:18px;font-weight:800;font-family:'JetBrains Mono',monospace;color:var(--green3);}
+.pay-item .pi-txn{font-size:10px;color:var(--t3);margin-top:4px;font-family:'JetBrains Mono',monospace;}
+.admin-empty{text-align:center;padding:36px 20px;color:var(--t3);font-size:13px;}
+
+/* AD MANAGEMENT (admin) */
+.ad-section{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;margin-bottom:12px;}
+.ad-section-title{padding:12px 14px;font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--t3);
+  border-bottom:1px solid var(--bd);background:var(--s2);}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;padding:13px 14px;border-bottom:1px solid var(--bd);}
+.toggle-row:last-child{border-bottom:none;}
+.tr-info{flex:1;}
+.tr-label{font-size:13px;font-weight:700;}
+.tr-sub{font-size:11px;color:var(--t3);margin-top:2px;}
+.toggle-switch{position:relative;width:44px;height:24px;flex-shrink:0;}
+.toggle-switch input{opacity:0;width:0;height:0;position:absolute;}
+.ts-slider{position:absolute;inset:0;border-radius:100px;background:var(--s4);cursor:pointer;transition:.25s;border:1px solid var(--bd2);}
+.ts-slider::before{content:'';position:absolute;left:3px;top:50%;transform:translateY(-50%);
+  width:16px;height:16px;border-radius:50%;background:var(--t3);transition:.25s;}
+.toggle-switch input:checked+.ts-slider{background:var(--blue2);border-color:var(--blue3);}
+.toggle-switch input:checked+.ts-slider::before{left:calc(100% - 19px);background:#fff;}
+.ad-id-row{padding:10px 14px;border-bottom:1px solid var(--bd);}
+.ad-id-row:last-child{border-bottom:none;}
+.ad-id-row label{font-size:10.5px;font-weight:700;color:var(--t3);letter-spacing:.7px;text-transform:uppercase;display:block;margin-bottom:5px;}
+.ad-id-row input{width:100%;padding:9px 11px;background:var(--s2);border:1px solid var(--bd);border-radius:var(--r3);color:var(--text);font-size:12px;font-family:'JetBrains Mono',monospace;outline:none;}
+.ad-id-row input:focus{border-color:var(--blue3);}
+.reward-input-row{display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:1px solid var(--bd);}
+.reward-input-row:last-child{border-bottom:none;}
+.ri-label{font-size:13px;font-weight:700;flex:1;}
+.ri-input{width:90px;padding:7px 10px;background:var(--s2);border:1px solid var(--bd);border-radius:var(--r3);
+  color:var(--text);font-size:13px;font-family:'JetBrains Mono',monospace;outline:none;text-align:right;}
+.ri-unit{font-size:12px;color:var(--t3);white-space:nowrap;}
+.btn-save-ad{width:100%;padding:11px;margin:12px 0 0;background:linear-gradient(135deg,var(--blue2),var(--blue));
+  border:none;border-radius:var(--r2);color:#fff;font-size:13.5px;font-weight:700;cursor:pointer;transition:opacity .2s;}
+.btn-save-ad:hover{opacity:.9;}
+
+/* PIN */
+.pin-ovl{display:none;position:fixed;inset:0;z-index:800;background:rgba(0,0,0,.92);backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:20px;}
+.pin-ovl.on{display:flex;}
+.pin-box{background:var(--s1);border:1px solid var(--bd2);border-radius:22px;padding:30px 24px;width:100%;max-width:340px;text-align:center;}
+.pin-box .pico{font-size:40px;margin-bottom:12px;}
+.pin-box h3{font-size:17px;font-weight:800;margin-bottom:5px;}
+.pin-box p{font-size:12.5px;color:var(--t2);margin-bottom:20px;}
+.pin-box input{width:100%;padding:13px;text-align:center;letter-spacing:7px;font-size:22px;font-family:'JetBrains Mono',monospace;font-weight:700;background:var(--s2);border:1.5px solid var(--bd);border-radius:var(--r2);color:var(--text);outline:none;}
+.pin-box input:focus{border-color:var(--blue3);box-shadow:0 0 0 3px var(--blueg);}
+.pin-err{font-size:12px;color:var(--red3);margin-top:8px;min-height:16px;}
+.pin-btns{display:flex;gap:9px;margin-top:14px;}
+
+/* TOAST */
+.toast-wrap{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:700;display:flex;flex-direction:column;gap:6px;pointer-events:none;min-width:260px;}
+.toast{background:var(--s2);border:1px solid var(--bd2);border-radius:var(--r2);padding:10px 16px;font-size:13px;font-weight:600;
+  box-shadow:0 4px 20px rgba(0,0,0,.5);animation:tIn .3s cubic-bezier(.22,1,.36,1);display:flex;align-items:center;gap:8px;}
+@keyframes tIn{from{opacity:0;transform:translateY(-10px);}to{opacity:1;transform:translateY(0);}}
+.toast.success{border-color:rgba(22,163,74,.32);color:var(--green3);}
+.toast.error{border-color:rgba(220,38,38,.32);color:var(--red3);}
+.toast.info{border-color:rgba(29,110,255,.32);color:var(--blue3);}
+.toast.warn{border-color:rgba(245,158,11,.32);color:var(--amber3);}
+.ad-slot{min-height:80px;overflow:hidden;background:var(--s2);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:center;}
+</style>
+<!-- Adsterra Popunder -->
+<script src="https://pl28874224.effectivegatecpm.com/6c/97/71/6c9771c17a2b4c543103ba45e9fa06a8.js"></script>
+<!-- Adsterra Native Banner -->
+<script async="async" data-cfasync="false" src="https://pl28873972.effectivegatecpm.com/edd0f5c65cb98741882b42600a195531/invoke.js"></script>
+</head>
+<body>
+
+<div class="toast-wrap" id="toast-wrap"></div>
+
+<!-- NOTIFICATION BUBBLE -->
+<div class="notif-bubble" id="notif-bubble">
+  <div class="nb-ico">💰</div>
+  <div class="nb-info">
+    <div class="nb-title" id="nb-title">Payment Successful!</div>
+    <div class="nb-body" id="nb-body">Your $40.00 has been sent to your UPI.</div>
+  </div>
+  <div class="nb-close" onclick="document.getElementById('notif-bubble').classList.remove('show')">✕</div>
+</div>
+
+<!-- INTERSTITIAL AD OVERLAY -->
+<div class="intad-ovl" id="intad-ovl">
+  <div class="intad-box">
+    <div class="intad-top">
+      <div class="iad-ico">📢</div>
+      <div style="font-size:17px;font-weight:800">Advertisement</div>
+      <p id="intad-network">Sponsored Content</p>
+      <div id="intad-content" style="font-size:12px;color:var(--t2);margin-top:4px">Loading ad…</div>
+    </div>
+    <div class="intad-bottom">
+      <div class="intad-timer" id="intad-timer">Close in 5s</div>
+      <button class="btn-close-ad" id="intad-close-btn" disabled onclick="closeIntAd()">✕ Close Ad</button>
+    </div>
+  </div>
+</div>
+
+<!-- SPLASH -->
+<div id="splash" class="scr on">
+  <div style="text-align:center">
+    <div class="splash-logo">💰</div>
+    <div class="splash-title"><span>TaskEarn</span> Pro</div>
+    <div class="splash-sub">Earn · Verify · Withdraw Safely</div>
+    <div class="splash-loader"><div class="splash-loader-fill"></div></div>
+  </div>
+</div>
+
+<!-- AUTH -->
+<div id="auth" class="scr">
+  <div class="auth-inner">
+    <div class="auth-logo-row">
+      <div class="auth-logo-ico">💰</div>
+      <h1>TaskEarn <span>Pro</span></h1>
+    </div>
+    <div class="auth-card">
+      <h2 id="auth-title">Create Account</h2>
+      <p class="sub" id="auth-sub">Earn real money by completing simple tasks. Safe, secure, verified.</p>
+      <div id="f-name" class="fld"><label>Full Name</label><input id="in-name" type="text" placeholder="Your full name"/></div>
+      <div id="f-upi" class="fld">
+        <label>UPI ID (for payments)</label>
+        <input id="in-upi" type="text" placeholder="name@paytm or 9876543210@upi"/>
+        <div class="hint">💡 Your $40 withdrawal will be sent here</div>
+      </div>
+      <div class="fld"><label>Email Address</label><input id="in-email" type="email" placeholder="you@email.com"/></div>
+      <div class="fld"><label>Password</label><input id="in-pass" type="password" placeholder="Min. 6 characters"/></div>
+      <button class="btn-primary" onclick="doAuth()">Continue →</button>
+      <div class="anote" id="auth-note"></div>
+      <div class="auth-switch">
+        <span id="auth-tog1">Already have an account? </span>
+        <a onclick="toggleAuth()"><span id="auth-tog2">Sign In</span></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOS -->
+<div class="tos-ovl" id="tos-ovl">
+  <div class="tos-box">
+    <div class="tos-handle"></div>
+    <div class="tos-badge">⚠️ IMPORTANT — Read Before Continuing</div>
+    <h2>Terms of Service & Anti-Fraud Policy</h2>
+    <div class="tos-rule"><div class="ri">🤖</div><div><strong>No Auto-Clickers or Bots:</strong> Automation tools result in immediate permanent ban with no payment. All interactions are monitored.</div></div>
+    <div class="tos-rule"><div class="ri">🌐</div><div><strong>No VPN or Proxy:</strong> VPN usage blocks all earning activities permanently.</div></div>
+    <div class="tos-rule"><div class="ri">📱</div><div><strong>One Device, One Account:</strong> One account per device. Duplicates = permanent ban.</div></div>
+    <div class="tos-rule"><div class="ri">⏱️</div><div><strong>Complete Full Task Duration:</strong> 30-second minimum. Minimizing app pauses the timer.</div></div>
+    <div class="tos-rule"><div class="ri">🔍</div><div><strong>Manual Admin Verification:</strong> All $40 requests are reviewed. Device ID, IP, avg task time all checked.</div></div>
+    <div class="tos-rule"><div class="ri">🚫</div><div><strong>Fraud = Permanent Ban & No Payment:</strong> Zero tolerance. Flagged accounts are never paid.</div></div>
+    <label class="tos-agree">
+      <input type="checkbox" id="tos-check" onchange="document.getElementById('tos-btn').disabled=!this.checked"/>
+      <span>I have read and agree to all Terms. I understand fraud leads to a permanent ban and no payment.</span>
+    </label>
+    <button class="btn-primary" id="tos-btn" onclick="acceptTos()" disabled>I Agree — Enter App</button>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app" class="scr">
+  <div class="status-bar">
+    <div class="sb-left">
+      <div class="sb-logo">⚡ TaskEarn</div>
+      <div class="sb-shield" id="sb-shield">🛡️ Secure</div>
+    </div>
+    <div class="sb-bal">
+      <span class="label">Current Balance</span>
+      $<span id="sb-bal-int">0</span>.<span id="sb-bal-dec">00</span>
+    </div>
+  </div>
+  <div class="tcontent" id="tc"></div>
+  <!-- Interstitial Ad Overlay -->
+<div id="intad-ovl" style="display:none;position:fixed;inset:0;z-index:900;background:rgba(0,0,0,.96);align-items:center;justify-content:center;">
+  <div style="width:92%;max-width:360px;background:#0d1530;border:1px solid #1e3a6e;border-radius:20px;overflow:hidden;">
+    <div style="padding:20px;min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;">
+      <div style="font-size:38px;">📢</div>
+      <div style="font-size:15px;font-weight:800;color:#fff;">Advertisement</div>
+      <div style="font-size:12px;color:#94a3b8;text-align:center;">Ad loading… please wait</div>
+      <div id="ad-slot-inter" style="width:100%;min-height:80px;margin-top:8px;display:flex;align-items:center;justify-content:center;">
+        <div id="container-edd0f5c65cb98741882b42600a195531-2"></div>
+      </div>
+    </div>
+    <div style="padding:10px 16px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #1e3a6e;background:#060c1a;">
+      <span id="intad-timer" style="font-size:12px;color:#64748b;font-family:monospace;">⏳ 5s</span>
+      <button id="intad-close-btn" onclick="closeIntAd()" disabled
+        style="padding:8px 20px;border-radius:8px;border:none;font-size:13px;font-weight:700;cursor:pointer;background:#1e293b;color:#64748b;">
+        ✕ Close
+      </button>
+    </div>
+  </div>
+</div>
+
+<nav class="bnav">
+    <div class="bni on" data-tab="home" onclick="setTab('home')"><span class="ico">🏠</span><span>Home</span></div>
+    <div class="bni" data-tab="tasks" onclick="setTab('tasks')"><span class="ico">▶️</span><span>Tasks</span></div>
+    <div class="bni" data-tab="history" onclick="setTab('history')"><span class="ico">📋</span><span>History</span></div>
+    <div class="bni" data-tab="profile" onclick="setTab('profile')"><span class="ico">👤</span><span>Profile</span></div>
+  </nav>
+</div>
+
+<!-- WITHDRAW MODAL -->
+<div class="ovl" id="wd-ovl" onclick="bgClose(event,'wd-ovl')">
+  <div class="mdl"><div class="mdl-h"></div><div id="wd-body"></div></div>
+</div>
+
+<!-- ADMIN PIN -->
+<div class="pin-ovl" id="pin-ovl">
+  <div class="pin-box">
+    <div class="pico">🔐</div>
+    <h3>Admin Access</h3>
+    <p>Enter 8-digit admin PIN to access the control panel.</p>
+    <input type="password" id="pin-inp" maxlength="8" placeholder="••••••••" inputmode="numeric" onkeydown="if(event.key==='Enter')checkPin()"/>
+    <div class="pin-err" id="pin-err"></div>
+    <div class="pin-btns">
+      <button class="btn-ghost" onclick="document.getElementById('pin-ovl').classList.remove('on')">Cancel</button>
+      <button class="btn-primary" style="flex:2;margin-top:0" onclick="checkPin()">Unlock</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div id="admin" class="scr">
+  <div class="admin-top" style="flex-shrink:0">
+    <div class="admin-top-row">
+      <h1>🔐 Admin Panel</h1>
+      <button class="admin-logout" onclick="closeAdmin()">✕ Exit</button>
+    </div>
+    <div class="admin-stats-row" id="admin-stats-row"></div>
+  </div>
+  <div style="flex:1;overflow-y:auto;">
+    <div class="admin-tabs">
+      <button class="admin-tab on" id="atab-requests" onclick="switchAdminTab('requests')">⏳ Requests</button>
+      <button class="admin-tab" id="atab-users" onclick="switchAdminTab('users')">👥 Users</button>
+      <button class="admin-tab" id="atab-log" onclick="switchAdminTab('log')">✅ Pay Log</button>
+      <button class="admin-tab" id="atab-ads" onclick="switchAdminTab('ads')">📢 Ads & Rewards</button>
+    </div>
+    <div class="admin-section" id="admin-content"></div>
+  </div>
+</div>
+
+<script>
+/* ════════════════════════════════════════
+   CONSTANTS & CONFIG
+════════════════════════════════════════ */
+const ADMIN_PIN_VAL   = '22091995';
+const MIN_WITHDRAW    = 40;
+const AUTOCLICKER_MS  = 300;
+const AUTOCLICKER_LIMIT = 3;
+const LOCKOUT_DURATION  = 5*60*1000;
+const DEVICE_KEY      = 'te_device_id';
+
+/* ════════════════════════════════════════
+   AD CONFIG — fetched/set from Admin
+════════════════════════════════════════ */
+const DEFAULT_AD_CONFIG = {
+  admob_enabled: true,
+  applovin_enabled: true,
+  admob_banner_id:        'ca-app-pub-XXXXXXXX/XXXXXXXXXX',
+  admob_interstitial_id:  'ca-app-pub-XXXXXXXX/XXXXXXXXXX',
+  admob_rewarded_id:      'ca-app-pub-XXXXXXXX/XXXXXXXXXX',
+  applovin_banner_id:     'YOUR_APPLOVIN_BANNER_ID',
+  applovin_interstitial_id:'YOUR_APPLOVIN_INTERSTITIAL_ID',
+  applovin_rewarded_id:   'YOUR_APPLOVIN_REWARDED_ID',
+  task_reward:            0.005,    // $ per task — remotely configurable
+  interstitial_freq:      5,        // show interstitial every N tasks
+};
+
+/* ════════════════════════════════════════
+   STORAGE HELPERS
+════════════════════════════════════════ */
+const LS = {
+  g: k=>{try{return JSON.parse(localStorage.getItem(k));}catch{return null;}},
+  s: (k,v)=>localStorage.setItem(k,JSON.stringify(v)),
+};
+
+/* ════════════════════════════════════════
+   DEVICE ID
+════════════════════════════════════════ */
+function getDeviceId(){
+  let did=LS.g(DEVICE_KEY);
+  if(!did){
+    did='DID-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).substr(2,6).toUpperCase();
+    LS.s(DEVICE_KEY,did);
+  }
+  return did;
+}
+const DEVICE_ID = getDeviceId();
+
+/* ════════════════════════════════════════
+   STATE
+════════════════════════════════════════ */
+let allUsers   = LS.g('te_users')   || {};
+let allWdReqs  = LS.g('te_wdreqs')  || [];
+let payLog     = LS.g('te_paylog')  || [];
+let adConfig   = LS.g('te_adcfg')   || {...DEFAULT_AD_CONFIG};
+let currentUid = LS.g('te_session') || null;
+
+function getUser(uid=currentUid){ return allUsers[uid]||null; }
+function saveAll(){
+  LS.s('te_users',allUsers);
+  LS.s('te_wdreqs',allWdReqs);
+  LS.s('te_paylog',payLog);
+  LS.s('te_adcfg',adConfig);
+  LS.s('te_session',currentUid);
+}
+
+/* task session state */
+const ts_data = {
+  tasks: [],
+  states: [],
+  clickLog: [],
+  lockoutUntil: 0,
+  tasksThisSession: 0, // for interstitial freq cap
+};
+
+function buildTaskList(){
+  const reward = adConfig.task_reward || 0.005;
+  ts_data.tasks = [
+    {id:0,label:'Watch Video Ad',   icon:'📺',type:'Video',   reward:reward,    dur:30},
+    {id:1,label:'Complete Survey',  icon:'📝',type:'Survey',  reward:reward*1.5,dur:45},
+    {id:2,label:'App Install Task', icon:'📲',type:'Install', reward:reward*2,  dur:60},
+    {id:3,label:'Watch Tutorial',   icon:'🎓',type:'Tutorial',reward:reward,    dur:30},
+    {id:4,label:'Product Review',   icon:'⭐',type:'Review',  reward:reward*3,  dur:90},
+  ];
+  ts_data.states = ts_data.tasks.map(()=>({running:false,done:false,timer:null,elapsed:0}));
+}
+buildTaskList();
+
+/* security state */
+const security = {vpnDetected:false,ipAddress:'Checking…'};
+
+/* ════════════════════════════════════════
+   UTILS
+════════════════════════════════════════ */
+function fmt(n){return parseFloat(n).toFixed(2);}
+function fmt5(n){return parseFloat(n).toFixed(3);}
+function nowDT(){
+  const d=new Date();
+  return `${d.getDate()}.${d.getMonth()+1}.${d.getFullYear()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+}
+function fmtSec(s){const m=Math.floor(s/60),ss=Math.round(s%60);return m?`${m}m ${ss}s`:`${ss}s`;}
+function randStr(n){return Math.random().toString(36).substr(2,n).toUpperCase();}
+function bgClose(e,id){if(e.target===document.getElementById(id))document.getElementById(id).classList.remove('on');}
+function setAppH(){document.documentElement.style.setProperty('--app-h',window.innerHeight+'px');}
+setAppH();
+window.addEventListener('resize',setAppH);
+window.addEventListener('orientationchange',()=>setTimeout(setAppH,200));
+
+function toast(msg,type='info'){
+  const w=document.getElementById('toast-wrap');
+  const t=document.createElement('div');
+  t.className=`toast ${type}`;
+  const icons={success:'✓',error:'✕',info:'ℹ',warn:'⚠'};
+  t.innerHTML=`<span>${icons[type]||'ℹ'}</span><span>${msg}</span>`;
+  w.appendChild(t);
+  setTimeout(()=>{t.style.opacity='0';t.style.transition='.3s';setTimeout(()=>t.remove(),300);},3200);
+}
+
+function updBal(){
+  const u=getUser();if(!u)return;
+  const p=fmt(u.balance).split('.');
+  document.getElementById('sb-bal-int').textContent=p[0];
+  document.getElementById('sb-bal-dec').textContent=p[1];
+}
+
+/* ════════════════════════════════════════
+   PUSH NOTIFICATION (in-app simulation)
+════════════════════════════════════════ */
+function sendNotification(title, body){
+  // Request browser notification permission
+  if('Notification' in window){
+    Notification.requestPermission().then(perm=>{
+      if(perm==='granted'){
+        new Notification(title,{body,icon:'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">💰</text></svg>'});
+      }
+    });
+  }
+  // Always show in-app bubble
+  document.getElementById('nb-title').textContent=title;
+  document.getElementById('nb-body').textContent=body;
+  const bubble=document.getElementById('notif-bubble');
+  bubble.classList.add('show');
+  setTimeout(()=>bubble.classList.remove('show'),8000);
+}
+
+/* ════════════════════════════════════════
+   VPN DETECTION
+════════════════════════════════════════ */
+async function detectVPN(){
+  try{
+    const r=await fetch('https://ip-api.com/json/?fields=status,proxy,hosting,query',{signal:AbortSignal.timeout(5000)});
+    const d=await r.json();
+    security.ipAddress=d.query||'Unknown';
+    security.vpnDetected=d.proxy||d.hosting||false;
+    if(currentUid&&allUsers[currentUid]){
+      if(!allUsers[currentUid].ipHistory)allUsers[currentUid].ipHistory=[];
+      if(!allUsers[currentUid].ipHistory.includes(security.ipAddress)){
+        allUsers[currentUid].ipHistory.push(security.ipAddress);saveAll();
+      }
+    }
+  }catch{security.vpnDetected=false;security.ipAddress='N/A';}
+  const chip=document.getElementById('sb-shield');
+  if(chip){chip.textContent=security.vpnDetected?'⚠ VPN Detected':'🛡️ Secure';chip.className='sb-shield'+(security.vpnDetected?' unsafe':'');}
+  if(curTab==='tasks'||curTab==='home')setTab(curTab);
+}
+
+/* ════════════════════════════════════════
+   INTERSTITIAL AD LOGIC
+════════════════════════════════════════ */
+let intAdTimer=null;
+function showInterstitialAd(onClose){
+  if(!adConfig.admob_enabled&&!adConfig.applovin_enabled){if(onClose)onClose();return;}
+  const ovl=document.getElementById('intad-ovl');
+  const network=adConfig.admob_enabled?'AdMob':'AppLovin';
+  const adId=adConfig.admob_enabled?adConfig.admob_interstitial_id:adConfig.applovin_interstitial_id;
+  document.getElementById('intad-network').textContent=`${network} · ID: ${adId.substr(0,24)}…`;
+  document.getElementById('intad-content').textContent=`[Simulated Interstitial Ad — ${network}]`;
+  ovl.classList.add('on');
+  const closeBtn=document.getElementById('intad-close-btn');
+  const timerEl=document.getElementById('intad-timer');
+  closeBtn.disabled=true;
+  let secs=5;
+  timerEl.textContent=`Close in ${secs}s`;
+  if(intAdTimer)clearInterval(intAdTimer);
+  intAdTimer=setInterval(()=>{
+    secs--;
+    timerEl.textContent=secs>0?`Close in ${secs}s`:'Ready';
+    if(secs<=0){clearInterval(intAdTimer);closeBtn.disabled=false;}
+  },1000);
+  window._intAdOnClose=onClose;
+}
+function closeIntAd(){
+  document.getElementById('intad-ovl').classList.remove('on');
+  clearInterval(intAdTimer);
+  if(window._intAdOnClose)window._intAdOnClose();
+  window._intAdOnClose=null;
+}
+
+/* ════════════════════════════════════════
+   SPLASH → AUTH
+════════════════════════════════════════ */
+window.addEventListener('load',()=>{
+  // Load ad config on launch
+  adConfig=LS.g('te_adcfg')||{...DEFAULT_AD_CONFIG};
+  buildTaskList();
+  setTimeout(()=>{
+    document.getElementById('splash').classList.remove('on');
+    if(currentUid&&allUsers[currentUid]&&!allUsers[currentUid].banned){
+      document.getElementById('app').classList.add('on');
+      updBal();setTab('home');detectVPN();
+      checkPaymentNotifications();
+    } else {
+      document.getElementById('auth').classList.add('on');
+    }
+  },2600);
+});
+
+/* check if any payment was approved while app was closed */
+function checkPaymentNotifications(){
+  const u=getUser();if(!u)return;
+  const approved=allWdReqs.find(r=>r.uid===u.uid&&r.status==='approved'&&!r.notified);
+  if(approved){
+    approved.notified=true;saveAll();
+    setTimeout(()=>{
+      sendNotification('💰 Payment Received!',`$${fmt(approved.amount)} has been sent to your UPI: ${approved.upi}`);
+    },1500);
+  }
+}
+
+/* ════════════════════════════════════════
+   AUTH
+════════════════════════════════════════ */
+let authMode='signup';
+function toggleAuth(){
+  authMode=authMode==='signup'?'login':'signup';
+  const s=authMode==='signup';
+  document.getElementById('auth-title').textContent=s?'Create Account':'Welcome Back';
+  document.getElementById('auth-sub').textContent=s?'Earn real money by completing simple tasks.':'Sign in to continue earning.';
+  document.getElementById('auth-tog1').textContent=s?'Already have an account? ':'Don\'t have an account? ';
+  document.getElementById('auth-tog2').textContent=s?'Sign In':'Sign Up';
+  document.getElementById('f-name').style.display=s?'':'none';
+  document.getElementById('f-upi').style.display=s?'':'none';
+  document.getElementById('auth-note').className='anote';
+}
+function showAuthNote(msg,type){const n=document.getElementById('auth-note');n.textContent=msg;n.className=`anote ${type}`;}
+function doAuth(){
+  const name=document.getElementById('in-name').value.trim();
+  const upi=document.getElementById('in-upi').value.trim();
+  const email=document.getElementById('in-email').value.trim();
+  const pass=document.getElementById('in-pass').value;
+  if(authMode==='signup'){
+    if(!name){showAuthNote('Enter your full name.','err');return;}
+    if(!upi){showAuthNote('Enter your UPI ID for payments.','err');return;}
+    if(!email||!email.includes('@')){showAuthNote('Enter a valid email.','err');return;}
+    if(pass.length<5){showAuthNote('Password needs 5+ characters.','err');return;}
+    const devUsed=Object.values(allUsers).find(u=>u.deviceId===DEVICE_ID);
+    if(devUsed){showAuthNote('Account already exists on this device. Please sign in.','warn');setTimeout(()=>toggleAuth(),1800);return;}
+    const uid='UID-'+randStr(10);
+    allUsers[uid]={uid,name,email,upi,password:btoa(pass),balance:0,tasksCompleted:0,totalEarned:0,taskTimes:[],history:[],deviceId:DEVICE_ID,ipHistory:[],createdAt:nowDT(),banned:false,tosAccepted:false};
+    currentUid=uid;saveAll();
+    showAuthNote(`Account created! Welcome, ${name}!`,'ok');
+    setTimeout(()=>{document.getElementById('auth').classList.remove('on');document.getElementById('tos-ovl').classList.add('on');},800);
+  } else {
+    if(!email||!pass){showAuthNote('Enter email and password.','err');return;}
+    const u=Object.values(allUsers).find(u=>u.email===email&&u.password===btoa(pass));
+    if(!u){showAuthNote('Email or password is incorrect.','err');return;}
+    if(u.banned){showAuthNote('This account has been permanently banned.','err');return;}
+    currentUid=u.uid;saveAll();
+    showAuthNote(`Welcome back, ${u.name}!`,'ok');
+    setTimeout(()=>{
+      document.getElementById('auth').classList.remove('on');
+      if(!u.tosAccepted){document.getElementById('tos-ovl').classList.add('on');}
+      else{document.getElementById('app').classList.add('on');updBal();setTab('home');detectVPN();checkPaymentNotifications();}
+    },800);
+  }
+}
+function acceptTos(){
+  if(!allUsers[currentUid])return;
+  allUsers[currentUid].tosAccepted=true;saveAll();
+  document.getElementById('tos-ovl').classList.remove('on');
+  document.getElementById('app').classList.add('on');
+  updBal();setTab('home');detectVPN();
+  toast('Welcome to TaskEarn Pro! 🎉','success');
+}
+
+/* ════════════════════════════════════════
+   TABS
+════════════════════════════════════════ */
+let curTab='';
+function setTab(t){
+  curTab=t;
+  document.querySelectorAll('.bni').forEach(el=>el.classList.toggle('on',el.dataset.tab===t));
+  const c=document.getElementById('tc');c.innerHTML='';c.scrollTop=0;
+  if(t==='home')   renderHome(c);
+  if(t==='tasks')  renderTasks(c);
+  if(t==='history')renderHistory(c);
+  if(t==='profile')renderProfile(c);
+}
+
+/* ════════════════════════════════════════
+   HOME TAB
+════════════════════════════════════════ */
+function renderHome(c){
+  const u=getUser();if(!u)return;
+  const pct=Math.min((u.balance/MIN_WITHDRAW)*100,100);
+  const wdEnabled=u.balance>=MIN_WITHDRAW;
+  // find any pending/processing/approved withdrawal for this user
+  const wdReq=allWdReqs.filter(r=>r.uid===u.uid).sort((a,b)=>b.dt.localeCompare(a.dt))[0];
+  const secItems=[
+    {label:'VPN / Proxy',sub:security.vpnDetected?'VPN Active — Tasks Blocked':'No VPN detected',ico:'🌐',st:security.vpnDetected?'err':'ok',sv:security.vpnDetected?'BLOCKED':'SAFE'},
+    {label:'Device ID',sub:DEVICE_ID.substr(0,22)+'…',ico:'📱',st:'ok',sv:'VERIFIED'},
+    {label:'IP Address',sub:security.ipAddress,ico:'🔗',st:'ok',sv:'LOGGED'},
+    {label:'Auto-Clicker',sub:ts_data.lockoutUntil>Date.now()?'Suspicious — Locked':'Clean',ico:'🤖',st:ts_data.lockoutUntil>Date.now()?'err':'ok',sv:ts_data.lockoutUntil>Date.now()?'LOCKED':'CLEAN'},
+  ];
+
+  let html=`
+  <div class="dash-hero">
+    <div class="dh-row">
+      <div>
+        <div class="dh-label">Current Balance</div>
+        <div class="dh-balance">$<span id="dh-bi">${fmt(u.balance).split('.')[0]}</span><span class="dc">.<span id="dh-bd">${fmt(u.balance).split('.')[1]}</span></span></div>
+        <div class="dh-sub">Withdraw at $${MIN_WITHDRAW}.00</div>
+      </div>
+      <div class="security-chip ${security.vpnDetected?'unsafe':''}">${security.vpnDetected?'⚠ VPN':'🛡️ Secure'}</div>
+    </div>
+    <div class="withdraw-bar">
+      <div class="wd-progress-label"><span>Progress to Withdrawal</span><span>$${fmt(u.balance)} / $${MIN_WITHDRAW}</span></div>
+      <div class="wd-progress-track"><div class="wd-progress-fill" style="width:${pct}%"></div></div>
+    </div>
+    <div class="dh-actions">
+      <button class="btn-wd-main ${wdEnabled?'enabled':'disabled'}" onclick="${wdEnabled?'openWd()':'toast(\'Need $40 to withdraw\',\'warn\')'}">
+        💸 ${wdEnabled?'Withdraw Now':'$'+fmt(MIN_WITHDRAW-u.balance)+' more needed'}
+      </button>
+      <button class="btn-tasks-main" onclick="setTab('tasks')">▶ Earn Now</button>
+    </div>
+  </div>`;
+
+  // ── PAYMENT STATUS TRACKER ──
+  if(wdReq){
+    const stMap={pending:0,processing:1,approved:2,rejected:-1};
+    const stage=stMap[wdReq.status]??0;
+    const stages=[
+      {key:'pending',    label:'Pending',    ico:'⏳'},
+      {key:'processing', label:'Processing', ico:'🔍'},
+      {key:'approved',   label:'Success',    ico:'✅'},
+    ];
+    if(wdReq.status!=='rejected'){
+      const lineWidths=['0%','50%','100%'];
+      html+=`<div class="pst-card">
+        <div class="pst-header">
+          <div class="pst-title">💸 Withdrawal Status</div>
+          <div class="req-status ${wdReq.status==='pending'?'sts-pending':wdReq.status==='processing'?'sts-processing':'sts-approved'}">
+            ${wdReq.status==='pending'?'⏳ Pending':wdReq.status==='processing'?'🔍 Processing':'✅ Success'}
+          </div>
+        </div>
+        <div class="pst-stages">
+          <div class="pst-line" style="width:${lineWidths[stage]}"></div>
+          ${stages.map((s,i)=>{
+            const cls=i<stage?'done':i===stage?(s.key==='processing'?'processing':'active'):'';
+            return `<div class="pst-step">
+              <div class="pst-dot ${cls}">${i<=stage?s.ico:''}</div>
+              <div class="pst-slabel ${cls}">${s.label}</div>
+            </div>`;
+          }).join('')}
+        </div>
+        <div class="pst-req-id">Req ID: ${wdReq.id} · $${fmt(wdReq.amount)} → ${wdReq.upi}</div>
+      </div>`;
+    }
+    // ── SUCCESS RECEIPT CARD ──
+    if(wdReq.status==='approved'){
+      html+=`<div class="receipt-card">
+        <div class="receipt-top">
+          <div class="receipt-badge">✅ Payment Received</div>
+          <div class="receipt-amount">$<span class="rc">${fmt(wdReq.amount).split('.')[0]}</span>.${fmt(wdReq.amount).split('.')[1]}</div>
+          <div class="receipt-label">Transaction Successful</div>
+        </div>
+        <div class="receipt-details">
+          <div class="receipt-row"><span class="rr-key">Date & Time</span><span class="rr-val">${wdReq.approvedAt||wdReq.dt}</span></div>
+          <div class="receipt-row"><span class="rr-key">Method</span><span class="rr-val">UPI Transfer</span></div>
+          <div class="receipt-row"><span class="rr-key">UPI ID</span><span class="rr-val">${wdReq.upi}</span></div>
+          <div class="receipt-row"><span class="rr-key">TXN ID</span><span class="rr-val">${wdReq.txnId||'—'}</span></div>
+          <div class="receipt-row"><span class="rr-key">Amount</span><span class="rr-val">$${fmt(wdReq.amount)} USD</span></div>
+          <div class="receipt-row"><span class="rr-key">Status</span><span class="rr-val" style="color:var(--green3)">✅ Confirmed</span></div>
+        </div>
+        <div class="receipt-actions">
+          <button class="btn-share-wa" onclick="shareProof('wa','${wdReq.amount}','${wdReq.upi}','${wdReq.approvedAt||wdReq.dt}','${wdReq.txnId||'N/A'}')">🟢 Share on WhatsApp</button>
+          <button class="btn-share-tg" onclick="shareProof('tg','${wdReq.amount}','${wdReq.upi}','${wdReq.approvedAt||wdReq.dt}','${wdReq.txnId||'N/A'}')">✈️ Share on Telegram</button>
+        </div>
+      </div>`;
+    }
+  }
+
+  // ── BANNER AD SLOT ──
+  if(adConfig.admob_enabled||adConfig.applovin_enabled){
+    const net=adConfig.admob_enabled?'AdMob':'AppLovin';
+    html+=`<div class="ad-banner-slot"><div class="ad-placeholder">${net} Banner · ${(adConfig.admob_enabled?adConfig.admob_banner_id:adConfig.applovin_banner_id).substr(0,28)}…</div></div>`;
+  }
+
+  html+='<div class="ad-slot" id="ad-slot-home"><div id="container-edd0f5c65cb98741882b42600a195531"></div></div>';
+  html+=`<div class="stats-row">
+    <div class="stat-c"><div class="sv">${u.tasksCompleted}</div><div class="sl">Tasks Done</div></div>
+    <div class="stat-c"><div class="sv">$${fmt(u.totalEarned)}</div><div class="sl">Total Earned</div></div>
+    <div class="stat-c"><div class="sv">${u.taskTimes.length?fmtSec(u.taskTimes.reduce((a,b)=>a+b,0)/u.taskTimes.length):'—'}</div><div class="sl">Avg Time</div></div>
+  </div>
+  <div class="sec-section">
+    <div class="sec-title">🛡️ Security Status</div>
+    <div class="sec-card">
+      ${secItems.map(s=>`<div class="sec-item">
+        <div class="sec-ico ${s.st}">${s.ico}</div>
+        <div class="sec-info"><div class="sec-lb">${s.label}</div><div class="sec-sub">${s.sub}</div></div>
+        <div class="sec-status ${s.st}">${s.sv}</div>
+      </div>`).join('')}
+    </div>
+  </div>`;
+
+  c.innerHTML=html;
+}
+
+/* SHARE PROOF */
+function shareProof(platform,amount,upi,date,txnId){
+  const u=getUser();
+  const msg=encodeURIComponent(`🎉 I just received $${parseFloat(amount).toFixed(2)} from TaskEarn Pro! 💰\n\n✅ Payment Confirmed\n📅 Date: ${date}\n💳 UPI: ${upi}\n🔖 TXN: ${txnId}\n\n📲 Join TaskEarn Pro and earn real money!\n#TaskEarnPro #Earning #UPI`);
+  if(platform==='wa')window.open(`https://wa.me/?text=${msg}`,'_blank');
+  else window.open(`https://t.me/share/url?url=https://taskearnpro.app&text=${msg}`,'_blank');
+}
+
+/* ════════════════════════════════════════
+   TASKS TAB
+════════════════════════════════════════ */
+function renderTasks(c){
+  const u=getUser();if(!u)return;
+  const locked=ts_data.lockoutUntil>Date.now();
+  const rem=Math.ceil((ts_data.lockoutUntil-Date.now())/1000);
+  const reward=adConfig.task_reward||0.005;
+
+  c.innerHTML=`
+  <div class="task-header"><h2>Available Tasks</h2><div class="earn-rate">+$${fmt5(reward)}/task</div></div>
+  ${security.vpnDetected?`<div class="vpn-block"><div class="vb-ico">🚫</div><div class="vb-title">Access Denied</div>
+    <div class="vb-sub">Please <strong>disable your VPN or Proxy</strong> to continue earning.</div></div>`:''}
+  <div class="autoclicker-warn ${locked?'show':''}">🤖 <span>Auto-clicker detected! Account locked.</span></div>
+  ${locked?`<div class="lockout-bar"><div><div class="lt">⏳ Locked — Auto-Clicker Detected</div></div><div class="lc" id="lockout-ctr">${fmtSec(rem)}</div></div>`:''}
+  <div class="ad-slot" id="ad-slot-tasks"><div id="container-edd0f5c65cb98741882b42600a195531"></div></div>
+  ${!security.vpnDetected&&!locked?ts_data.tasks.map(t=>taskCardHTML(t)).join(''):'' }
+  ${!security.vpnDetected&&!locked?'<div style="margin:0 13px 10px 13px;font-size:11.5px;color:var(--t3);text-align:center;line-height:1.6;">⏱️ Full duration required · 📵 Timer pauses when app minimized</div>':''}`;
+
+  if(locked)startLockoutCounter();
+  if(!security.vpnDetected&&!locked){
+    ts_data.tasks.forEach(t=>{
+      if(ts_data.states[t.id].done)setTaskDone(t.id);
+      else if(ts_data.states[t.id].running)resumeTaskUI(t.id);
+    });
+  }
+}
+
+function taskCardHTML(t){
+  const s=ts_data.states[t.id];
+  const pct=s.done?100:s.running?(s.elapsed/t.dur*100):0;
+  return `<div class="task-card">
+    <div class="tc-main"><div class="tc-top">
+      <div class="tc-thumb">
+        <button class="watch-btn ${s.done?'done':s.running?'running':''}" id="wb-${t.id}" onclick="handleTaskClick(${t.id},event)" ${s.done?'disabled':''}>
+          <span id="wb-ico-${t.id}">${s.done?'✓':s.running?'⏸':'▶'}</span>
+        </button>
+      </div>
+      <div class="tc-info">
+        <div class="tc-reward">+$${fmt5(t.reward)}</div>
+        <div class="tc-meta"><span class="tc-badge">${t.icon} ${t.label}</span><span class="tc-badge">⏱ ${t.dur}s</span><span class="tc-badge">${t.type}</span></div>
+      </div>
+      <div class="tc-status ${s.done?'done':s.running?'running':''}" id="ts-${t.id}">${s.done?'Earned ✓':s.running?'Watching…':'Tap to start'}</div>
+    </div></div>
+    <div class="tc-timer">
+      <div class="timer-track"><div class="timer-fill ${s.done?'done':''}" id="tf-${t.id}" style="width:${pct}%"></div></div>
+      <div class="timer-label" id="tl-${t.id}">${s.done?'Completed!':s.running?`${Math.round(s.elapsed)}s / ${t.dur}s`:t.dur+'s required'}</div>
+    </div>
+  </div>`;
+}
+
+/* auto-clicker */
+function checkAutoClicker(e){
+  const now=Date.now(),x=e.clientX||0,y=e.clientY||0;
+  ts_data.clickLog.push({t:now,x,y});
+  if(ts_data.clickLog.length>10)ts_data.clickLog.shift();
+  const recent=ts_data.clickLog.filter(c=>now-c.t<AUTOCLICKER_MS&&Math.abs(c.x-x)<5&&Math.abs(c.y-y)<5);
+  if(recent.length>=AUTOCLICKER_LIMIT){triggerLockout();return true;}
+  return false;
+}
+function triggerLockout(){
+  ts_data.lockoutUntil=Date.now()+LOCKOUT_DURATION;
+  ts_data.states.forEach(s=>{if(s.running){clearInterval(s.timer);s.running=false;s.elapsed=0;}});
+  toast('⚠️ Auto-clicker detected! 5-minute lockout.','error');
+  if(curTab==='tasks')setTab('tasks');
+}
+function startLockoutCounter(){
+  const el=document.getElementById('lockout-ctr');
+  const iv=setInterval(()=>{
+    const rem=Math.ceil((ts_data.lockoutUntil-Date.now())/1000);
+    if(rem<=0){clearInterval(iv);setTab('tasks');return;}
+    if(el)el.textContent=fmtSec(rem);
+  },1000);
+}
+
+function handleTaskClick(id,event){
+  if(checkAutoClicker(event))return;
+  const s=ts_data.states[id];const t=ts_data.tasks[id];
+  if(s.done)return;
+  if(s.running){
+    clearInterval(s.timer);s.running=false;s.elapsed=0;
+    toast('Task cancelled — watch full duration to earn.','warn');
+    const wb=document.getElementById('wb-'+id);if(wb){wb.className='watch-btn';const si=wb.querySelector('span');if(si)si.textContent='▶';}
+    const tf=document.getElementById('tf-'+id);if(tf)tf.style.width='0%';
+    const tl=document.getElementById('tl-'+id);if(tl)tl.textContent=t.dur+'s required';
+    const tst=document.getElementById('ts-'+id);if(tst){tst.textContent='Tap to start';tst.className='tc-status';}
+    return;
+  }
+  s.running=true;s.elapsed=0;
+  const wb=document.getElementById('wb-'+id);if(wb){wb.className='watch-btn running';const si=wb.querySelector('span');if(si)si.textContent='⏸';}
+  const tst=document.getElementById('ts-'+id);if(tst){tst.textContent='Watching…';tst.className='tc-status running';}
+  let paused=false;
+  const onVis=()=>{paused=document.hidden;};
+  document.addEventListener('visibilitychange',onVis);
+  const taskStart=Date.now();
+  const STEP=500;
+  s.timer=setInterval(()=>{
+    if(paused)return;
+    s.elapsed+=STEP/1000;
+    const pct=(s.elapsed/t.dur)*100;
+    const tf=document.getElementById('tf-'+id);if(tf)tf.style.width=Math.min(pct,100)+'%';
+    const tl=document.getElementById('tl-'+id);if(tl)tl.textContent=`${Math.min(Math.round(s.elapsed),t.dur)}s / ${t.dur}s`;
+    if(s.elapsed>=t.dur){
+      clearInterval(s.timer);s.running=false;s.done=true;
+      document.removeEventListener('visibilitychange',onVis);
+      const actualTime=Math.round((Date.now()-taskStart)/1000);
+      const u=allUsers[currentUid];
+      u.balance=Math.round((u.balance+t.reward)*100000)/100000;
+      u.totalEarned=Math.round((u.totalEarned+t.reward)*100000)/100000;
+      u.tasksCompleted+=1;u.taskTimes.push(actualTime);
+      u.history.unshift({type:t.label,reward:t.reward,dt:nowDT(),icon:t.icon,source:'task'});
+      saveAll();updBal();setTaskDone(id);
+      toast(`✅ Earned $${fmt5(t.reward)} from ${t.label}!`,'success');
+      setTimeout(showIntAd,700);
+      const dbi=document.getElementById('dh-bi'),dbd=document.getElementById('dh-bd');
+      if(dbi&&dbd){const p=fmt(u.balance).split('.');dbi.textContent=p[0];dbd.textContent=p[1];}
+      // interstitial frequency cap
+      ts_data.tasksThisSession+=1;
+      const freq=adConfig.interstitial_freq||5;
+      if(ts_data.tasksThisSession%freq===0){
+        setTimeout(()=>showInterstitialAd(null),500);
+      }
+    }
+  },STEP);
+}
+function setTaskDone(id){
+  const t=ts_data.tasks[id];
+  const wb=document.getElementById('wb-'+id);if(wb){wb.className='watch-btn done';wb.disabled=true;const s=wb.querySelector('span');if(s)s.textContent='✓';}
+  const tf=document.getElementById('tf-'+id);if(tf){tf.style.width='100%';tf.className='timer-fill done';}
+  const tl=document.getElementById('tl-'+id);if(tl)tl.textContent='Completed!';
+  const tst=document.getElementById('ts-'+id);if(tst){tst.textContent=`+$${fmt5(t.reward)}`;tst.className='tc-status done';}
+}
+function resumeTaskUI(id){
+  const s=ts_data.states[id];const t=ts_data.tasks[id];
+  const tf=document.getElementById('tf-'+id);if(tf)tf.style.width=(s.elapsed/t.dur*100)+'%';
+  const tst=document.getElementById('ts-'+id);if(tst){tst.textContent='Watching…';tst.className='tc-status running';}
+}
+
+/* ════════════════════════════════════════
+   HISTORY TAB
+════════════════════════════════════════ */
+function renderHistory(c){
+  const u=getUser();if(!u)return;
+  if(!u.history||!u.history.length){
+    c.innerHTML=`<div class="task-header"><h2>Transaction History</h2></div><div class="h-empty"><div class="hico">📋</div><p>No transactions yet.<br>Complete tasks to see history.</p></div>`;return;
+  }
+  c.innerHTML=`<div class="task-header"><h2>Transaction History</h2><span style="font-size:11px;color:var(--t3)">${u.history.length} records</span></div>`+
+  u.history.map(h=>`<div class="h-item">
+    <div class="hi-ico ${h.source==='task'?'task':'wd'}">${h.icon||'💰'}</div>
+    <div class="hi-info"><div class="hi-type">${h.type}</div><div class="hi-dt">📅 ${h.dt}</div></div>
+    <div class="hi-amt ${h.source==='task'?'earn':'wd'}">+$${fmt5(h.reward)}</div>
+  </div>`).join('');
+}
+
+/* ════════════════════════════════════════
+   PROFILE TAB
+════════════════════════════════════════ */
+function renderProfile(c){
+  const u=getUser();if(!u)return;
+  const avgTime=u.taskTimes.length?fmtSec(u.taskTimes.reduce((a,b)=>a+b,0)/u.taskTimes.length):'N/A';
+  const wdReq=allWdReqs.filter(r=>r.uid===u.uid).sort((a,b)=>b.dt.localeCompare(a.dt))[0];
+  c.innerHTML=`
+  <div class="prof-hero">
+    <div class="pav">👤</div>
+    <div class="pname">${u.name}</div>
+    <div class="pemail">${u.email}</div>
+    <div class="upi-chip" style="margin:0 auto">💳 ${u.upi}</div>
+  </div>
+  <div class="prof-stats">
+    <div class="ps-card"><div class="pv">$${fmt(u.balance)}</div><div class="pl">Balance</div></div>
+    <div class="ps-card"><div class="pv">${u.tasksCompleted}</div><div class="pl">Tasks</div></div>
+    <div class="ps-card"><div class="pv">$${fmt(u.totalEarned)}</div><div class="pl">Earned</div></div>
+    <div class="ps-card"><div class="pv">${avgTime}</div><div class="pl">Avg Time</div></div>
+  </div>
+  <div class="prof-section">
+    <div class="section-title">Account Details</div>
+    <div class="prof-card">
+      <div class="prof-row"><span class="pr-label">Device ID</span><span class="pr-value" style="font-size:10px">${DEVICE_ID.substr(0,22)}…</span></div>
+      <div class="prof-row"><span class="pr-label">IP Address</span><span class="pr-value" style="font-size:11px">${security.ipAddress}</span></div>
+      <div class="prof-row"><span class="pr-label">Created</span><span class="pr-value" style="font-size:11px">${u.createdAt}</span></div>
+      <div class="prof-row"><span class="pr-label">Security</span><span class="pr-value ${security.vpnDetected?'bad':'good'}">${security.vpnDetected?'⚠ VPN Active':'✓ Clean'}</span></div>
+      <div class="prof-row"><span class="pr-label">Withdrawal</span><span class="pr-value" style="color:${!wdReq?'var(--t3)':wdReq.status==='approved'?'var(--green3)':wdReq.status==='processing'?'var(--blue3)':'var(--amber3)'}">
+        ${!wdReq?'No active request':wdReq.status==='pending'?'⏳ Pending':wdReq.status==='processing'?'🔍 Processing':'✅ Paid'}
+      </span></div>
+    </div>
+  </div>
+  <div class="prof-section">
+    <div class="section-title">Actions</div>
+    <div class="prof-card">
+      <div class="prof-row" style="cursor:pointer" onclick="openWd()"><span class="pr-label">💸 Withdraw Funds</span><span class="pr-value" style="color:var(--blue3)">$${fmt(u.balance)} →</span></div>
+      <div class="prof-row" style="cursor:pointer" onclick="openAdminPin()"><span class="pr-label">🔐 Admin Panel</span><span class="pr-value" style="color:var(--t3)">Tap →</span></div>
+      <div class="prof-row" style="cursor:pointer" onclick="if(confirm('Sign out?')){currentUid=null;LS.s('te_session',null);location.reload();}">
+        <span class="pr-label" style="color:var(--red3)">🚪 Sign Out</span><span style="color:var(--t4)">›</span>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ════════════════════════════════════════
+   WITHDRAWAL
+════════════════════════════════════════ */
+function openWd(){
+  document.getElementById('wd-ovl').classList.add('on');
+  const u=getUser();if(!u)return;
+  const body=document.getElementById('wd-body');
+  const wdReq=allWdReqs.filter(r=>r.uid===u.uid).sort((a,b)=>b.dt.localeCompare(a.dt))[0];
+
+  if(wdReq&&wdReq.status==='approved'){
+    body.innerHTML=`<div class="ms-wrap">
+      <div class="ms-ico">✅</div><h3>Payment Received!</h3>
+      <p>$${fmt(wdReq.amount)} was sent to <strong>${wdReq.upi}</strong><br>on ${wdReq.approvedAt||wdReq.dt}<br><br>
+      <code style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--blue3)">TXN: ${wdReq.txnId}</code></p>
+      <button class="btn-primary" onclick="document.getElementById('wd-ovl').classList.remove('on')" style="margin-top:0">Close</button>
+    </div>`;return;
+  }
+  if(wdReq&&wdReq.status==='processing'){
+    body.innerHTML=`<div class="ms-wrap"><div class="ms-ico">🔍</div><h3>Being Reviewed</h3>
+      <p>Admin is currently verifying your request for <strong>$${fmt(wdReq.amount)}</strong>.<br>Payment will be sent to <strong>${wdReq.upi}</strong> shortly.</p>
+      <p style="font-size:11px;color:var(--t3)">Req ID: ${wdReq.id}</p>
+      <button class="btn-primary" onclick="document.getElementById('wd-ovl').classList.remove('on')" style="margin-top:0">OK</button>
+    </div>`;return;
+  }
+  if(wdReq&&wdReq.status==='pending'){
+    body.innerHTML=`<div class="ms-wrap"><div class="ms-ico">⏳</div><h3>Request Pending</h3>
+      <p>Your request for <strong>$${fmt(wdReq.amount)}</strong> is in the queue.<br>Payment → <strong>${wdReq.upi}</strong></p>
+      <p style="font-size:11px;color:var(--t3)">Req ID: ${wdReq.id}</p>
+      <button class="btn-primary" onclick="document.getElementById('wd-ovl').classList.remove('on')" style="margin-top:0">OK</button>
+    </div>`;return;
+  }
+  if(u.balance<MIN_WITHDRAW){
+    body.innerHTML=`<h3>💸 Withdraw Funds</h3>
+    <p class="msub" style="color:var(--red3)">Min <strong>$${MIN_WITHDRAW}.00</strong> required. Balance: <strong>$${fmt(u.balance)}</strong></p>
+    <div style="text-align:center;font-size:56px;margin:16px 0">🔒</div>
+    <p style="font-size:12.5px;color:var(--t2);text-align:center;line-height:1.65">Need <strong style="color:var(--blue3)">$${fmt(MIN_WITHDRAW-u.balance)}</strong> more.</p>
+    <div class="mdl-acts"><button class="btn-ghost" onclick="document.getElementById('wd-ovl').classList.remove('on')">Close</button></div>`;
+  } else {
+    body.innerHTML=`<h3>💸 Withdraw Funds</h3>
+    <p class="msub">Balance: <strong style="color:var(--green3)">$${fmt(u.balance)}</strong></p>
+    <div class="fld"><label>UPI ID / Paytm Number</label><input type="text" id="wd-upi" value="${u.upi}"/></div>
+    <div class="fld"><label>Amount (USD)</label><input type="number" id="wd-amt" value="${fmt(u.balance)}" max="${u.balance}" min="1" step="0.01"/></div>
+    <div style="background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.2);border-radius:var(--r3);padding:10px 12px;font-size:12px;color:var(--amber3);">
+      ⚠️ Admin will manually verify your task history, device ID and IP before approving.
+    </div>
+    <div class="mdl-acts">
+      <button class="btn-ghost" onclick="document.getElementById('wd-ovl').classList.remove('on')">Cancel</button>
+      <button class="btn-primary" onclick="submitWd()" style="margin-top:0">Submit Request</button>
+    </div>`;
+  }
+}
+function submitWd(){
+  const u=getUser();if(!u)return;
+  const upi=document.getElementById('wd-upi').value.trim();
+  const amt=parseFloat(document.getElementById('wd-amt').value);
+  if(!upi){toast('Enter your UPI ID.','error');return;}
+  if(!amt||amt>u.balance){toast('Invalid amount.','error');return;}
+  const req={
+    id:'WD-'+randStr(10),uid:u.uid,name:u.name,email:u.email,upi,amount:amt,
+    dt:nowDT(),status:'pending',tasksCompleted:u.tasksCompleted,
+    avgTaskTime:u.taskTimes.length?Math.round(u.taskTimes.reduce((a,b)=>a+b,0)/u.taskTimes.length):0,
+    totalTimeSpent:u.taskTimes.reduce((a,b)=>a+b,0),
+    deviceId:DEVICE_ID,
+    ipHistory:u.ipHistory||[security.ipAddress],
+    vpnUsed:security.vpnDetected,
+    fraudRisk:calcFraudRisk(u),
+    notified:false,
+  };
+  allWdReqs.push(req);saveAll();
+  console.group('%c💰 WITHDRAWAL REQUEST','color:#22c55e;font-weight:bold;font-size:14px');
+  console.table(req);console.groupEnd();
+  document.getElementById('wd-body').innerHTML=`<div class="ms-wrap">
+    <div class="ms-ico">✅</div><h3>Request Submitted!</h3>
+    <p>$${fmt(amt)} request submitted. Admin will verify and process within 24 hours.<br>Payment → <strong>${upi}</strong></p>
+    <p style="font-size:11px;color:var(--t3)">Req ID: ${req.id}</p>
+    <button class="btn-primary" onclick="document.getElementById('wd-ovl').classList.remove('on')" style="margin-top:14px">Done</button>
+  </div>`;
+}
+function calcFraudRisk(u){
+  let risk=0;
+  const avg=u.taskTimes.length?u.taskTimes.reduce((a,b)=>a+b,0)/u.taskTimes.length:0;
+  if(avg>0&&avg<25)risk+=50;
+  if(security.vpnDetected)risk+=30;
+  if(ts_data.lockoutUntil>0)risk+=20;
+  return Math.min(risk,100);
+}
+
+/* ════════════════════════════════════════
+   ADMIN PANEL
+════════════════════════════════════════ */
+function openAdminPin(){
+  document.getElementById('pin-inp').value='';
+  document.getElementById('pin-err').textContent='';
+  document.getElementById('pin-ovl').classList.add('on');
+  setTimeout(()=>document.getElementById('pin-inp').focus(),200);
+}
+function checkPin(){
+  const v=document.getElementById('pin-inp').value;
+  if(v===ADMIN_PIN_VAL){document.getElementById('pin-ovl').classList.remove('on');openAdmin();}
+  else{document.getElementById('pin-err').textContent='Incorrect PIN.';document.getElementById('pin-inp').value='';}
+}
+function openAdmin(){
+  document.getElementById('app').classList.remove('on');
+  document.getElementById('admin').classList.add('on');
+  renderAdminStats();switchAdminTab('requests');
+}
+function closeAdmin(){
+  document.getElementById('admin').classList.remove('on');
+  document.getElementById('app').classList.add('on');
+}
+function renderAdminStats(){
+  const row=document.getElementById('admin-stats-row');
+  row.innerHTML=`
+    <div class="admin-stat"><div class="asv">${Object.keys(allUsers).length}</div><div class="asl">Users</div></div>
+    <div class="admin-stat"><div class="asv">${allWdReqs.filter(r=>r.status==='pending').length}</div><div class="asl">Pending</div></div>
+    <div class="admin-stat"><div class="asv">${payLog.length}</div><div class="asl">Paid</div></div>
+    <div class="admin-stat"><div class="asv">$${fmt(payLog.reduce((a,p)=>a+p.amount,0))}</div><div class="asl">Paid Out</div></div>`;
+}
+function switchAdminTab(tab){
+  document.querySelectorAll('.admin-tab').forEach(el=>el.classList.remove('on'));
+  document.getElementById('atab-'+tab).classList.add('on');
+  const c=document.getElementById('admin-content');c.innerHTML='';
+  if(tab==='requests')renderAdminRequests(c);
+  if(tab==='users')   renderAdminUsers(c);
+  if(tab==='log')     renderAdminLog(c);
+  if(tab==='ads')     renderAdManagement(c);
+}
+
+/* ═══ REQUESTS TAB ═══ */
+function renderAdminRequests(c){
+  const reqs=allWdReqs.filter(r=>r.status==='pending'||r.status==='processing');
+  if(!reqs.length){c.innerHTML='<div class="admin-empty">No pending requests.</div>';return;}
+
+  c.innerHTML=reqs.map(r=>{
+    const risk=r.fraudRisk||0;
+    const riskCls=risk>=60?'bad':risk>=30?'warn':'ok';
+    const riskLbl=risk>=60?'⛔ HIGH RISK':risk>=30?'⚠ MEDIUM':'✅ LOW';
+    // device duplicate check
+    const dupeAccounts=Object.values(allUsers).filter(u=>u.deviceId===r.deviceId&&u.uid!==r.uid);
+    const totalTime=r.totalTimeSpent||0;
+    const avgOk=r.avgTaskTime>=28;
+
+    return `<div class="req-card">
+      <div class="req-card-top">
+        <div class="req-user-row">
+          <div class="req-user-info">
+            <div class="run">${r.name}</div>
+            <div class="rue">${r.email}</div>
+            <div class="ruu">💳 ${r.upi}</div>
+          </div>
+          <div class="req-amt">$${fmt(r.amount)}</div>
+        </div>
+        <div class="req-status ${r.status==='pending'?'sts-pending':'sts-processing'}">${r.status==='pending'?'⏳ Pending':'🔍 Processing'}</div>
+        <div style="font-size:10.5px;color:var(--t3)">📅 ${r.dt} · ID: ${r.id}</div>
+      </div>
+
+      <!-- ═══ SECURITY SUMMARY (Fraud Report) ═══ -->
+      <div class="fraud-summary">
+        <div class="fs-title">🛡️ Security Summary — Pre-Payment Fraud Report</div>
+        <div class="fraud-grid">
+          <div class="fg-item">
+            <div class="fg-label">VPN Used?</div>
+            <div class="fg-val ${r.vpnUsed?'bad':'ok'}">${r.vpnUsed?'⛔ YES — FLAGGED':'✅ No VPN'}</div>
+          </div>
+          <div class="fg-item">
+            <div class="fg-label">Fraud Risk Score</div>
+            <div class="fg-val ${riskCls}">${risk}/100 · ${riskLbl}</div>
+          </div>
+          <div class="fg-item">
+            <div class="fg-label">Tasks Completed</div>
+            <div class="fg-val">${r.tasksCompleted}</div>
+          </div>
+          <div class="fg-item">
+            <div class="fg-label">Total Time Spent</div>
+            <div class="fg-val ${totalTime>0?'ok':'warn'}">${totalTime>0?fmtSec(totalTime):'N/A'}</div>
+          </div>
+          <div class="fg-item">
+            <div class="fg-label">Avg Task Time</div>
+            <div class="fg-val ${avgOk?'ok':'bad'}">${fmtSec(r.avgTaskTime)} ${avgOk?'✅':'⛔ Too fast'}</div>
+          </div>
+          <div class="fg-item">
+            <div class="fg-label">IP History</div>
+            <div class="fg-val" style="font-size:10px">${(r.ipHistory||[]).slice(0,2).join(', ')||'N/A'}</div>
+          </div>
+          <div class="fg-item" style="grid-column:span 2">
+            <div class="fg-label">Device ID</div>
+            <div class="fg-val" style="font-size:10px">${r.deviceId||'N/A'}</div>
+          </div>
+        </div>
+        <div class="fraud-risk-bar">
+          <div class="frb-label"><span>Risk Level</span><span>${risk}/100</span></div>
+          <div class="frb-track"><div class="frb-fill ${risk>=60?'high':risk>=30?'med':'low'}" style="width:${risk}%"></div></div>
+        </div>
+        ${dupeAccounts.length?`<div class="dupe-warn">⛔ Device ID matches ${dupeAccounts.length} other account(s): ${dupeAccounts.map(u=>u.email).join(', ')}</div>`:''}
+      </div>
+
+      <div class="req-actions">
+        <button class="btn-processing" onclick="setProcessing('${r.id}')" ${r.status==='processing'?'disabled':''}>🔍 Set Processing</button>
+        <button class="btn-approve" onclick="approveWd('${r.id}')">✅ Approve & Pay</button>
+        <button class="btn-reject" onclick="rejectWd('${r.id}')">🚫 Reject & Ban</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function setProcessing(id){
+  const r=allWdReqs.find(r=>r.id===id);if(!r)return;
+  r.status='processing';r.processingAt=nowDT();saveAll();
+  toast('Status → Processing','info');
+  switchAdminTab('requests');
+}
+
+function approveWd(id){
+  const r=allWdReqs.find(r=>r.id===id);if(!r)return;
+  const txnId='TXN-'+randStr(12);
+  r.status='approved';r.txnId=txnId;r.approvedAt=nowDT();r.notified=false;
+  payLog.push({...r});
+  if(allUsers[r.uid])allUsers[r.uid].balance=Math.max(0,allUsers[r.uid].balance-r.amount);
+  saveAll();renderAdminStats();
+  // trigger notification for this user
+  if(currentUid===r.uid||!currentUid){
+    sendNotification('💰 Payment Received!',`$${fmt(r.amount)} sent to ${r.upi} · TXN: ${txnId}`);
+    r.notified=true;saveAll();
+  }
+  toast(`✅ Approved! $${fmt(r.amount)} → ${r.upi} · TXN: ${txnId}`,'success');
+  console.group('%c✅ PAYMENT APPROVED','color:#22c55e;font-weight:bold');
+  console.table({...r,txnId});console.groupEnd();
+  switchAdminTab('requests');
+}
+
+function rejectWd(id){
+  if(!confirm('Reject & permanently ban this user? Cannot be undone.'))return;
+  const r=allWdReqs.find(r=>r.id===id);if(!r)return;
+  r.status='rejected';r.rejectedAt=nowDT();
+  if(allUsers[r.uid])allUsers[r.uid].banned=true;
+  saveAll();renderAdminStats();
+  toast(`🚫 Rejected & Banned: ${r.name}`,'error');
+  switchAdminTab('requests');
+}
+
+/* ═══ USERS TAB ═══ */
+function renderAdminUsers(c){
+  const users=Object.values(allUsers);
+  if(!users.length){c.innerHTML='<div class="admin-empty">No users yet.</div>';return;}
+  c.innerHTML=users.map(u=>{
+    const avg=u.taskTimes.length?u.taskTimes.reduce((a,b)=>a+b,0)/u.taskTimes.length:0;
+    const risk=calcFraudRisk(u);
+    const riskCls=risk>=60?'bad':risk>=30?'warn':'ok';
+    return `<div class="req-card">
+      <div class="req-card-top">
+        <div class="req-user-row">
+          <div class="req-user-info"><div class="run">${u.name} ${u.banned?'🚫':''}</div><div class="rue">${u.email}</div><div class="ruu">${u.upi}</div></div>
+          <div class="req-amt" style="font-size:15px">$${fmt(u.balance)}</div>
+        </div>
+      </div>
+      <div class="fraud-summary">
+        <div class="fraud-grid">
+          <div class="fg-item"><div class="fg-label">Tasks Done</div><div class="fg-val">${u.tasksCompleted}</div></div>
+          <div class="fg-item"><div class="fg-label">Total Earned</div><div class="fg-val">$${fmt(u.totalEarned)}</div></div>
+          <div class="fg-item"><div class="fg-label">Avg Task Time</div><div class="fg-val ${avg>0&&avg<25?'bad':'ok'}">${u.taskTimes.length?fmtSec(avg):'N/A'}</div></div>
+          <div class="fg-item"><div class="fg-label">Risk Score</div><div class="fg-val ${riskCls}">${risk}/100</div></div>
+          <div class="fg-item"><div class="fg-label">Status</div><div class="fg-val ${u.banned?'bad':'ok'}">${u.banned?'BANNED':'ACTIVE'}</div></div>
+          <div class="fg-item"><div class="fg-label">Joined</div><div class="fg-val" style="font-size:10px">${u.createdAt}</div></div>
+        </div>
+      </div>
+      ${!u.banned?`<div class="req-actions">
+        <button class="btn-reject" onclick="if(confirm('Ban ${u.name}?')){allUsers['${u.uid}'].banned=true;saveAll();toast('Banned','error');switchAdminTab('users');}">🚫 Ban User</button>
+      </div>`:''}
+    </div>`;
+  }).join('');
+}
+
+/* ═══ PAY LOG TAB ═══ */
+function renderAdminLog(c){
+  if(!payLog.length){c.innerHTML='<div class="admin-empty">No completed payments yet.</div>';return;}
+  c.innerHTML=`<div style="font-size:12px;color:var(--t3);padding:0 0 10px">Total: <strong style="color:var(--green3)">$${fmt(payLog.reduce((a,p)=>a+p.amount,0))}</strong></div>`+
+  payLog.map(p=>`<div class="pay-item">
+    <div class="pi-row">
+      <div><div class="pi-name">${p.name}</div><div class="pi-upi">${p.upi}</div><div class="pi-dt">📅 ${p.approvedAt||p.dt}</div></div>
+      <div class="pi-amt">$${fmt(p.amount)}</div>
+    </div>
+    <div class="pi-txn">TXN: ${p.txnId||'—'} · Req: ${p.id}</div>
+  </div>`).join('');
+}
+
+/* ═══ ADS & REWARDS MANAGEMENT TAB ═══ */
+function renderAdManagement(c){
+  c.innerHTML=`
+  <!-- AdMob -->
+  <div class="ad-section">
+    <div class="ad-section-title">📱 AdMob Settings</div>
+    <div class="toggle-row">
+      <div class="tr-info"><div class="tr-label">AdMob Network</div><div class="tr-sub">Enable/Disable all AdMob ads instantly</div></div>
+      <label class="toggle-switch">
+        <input type="checkbox" id="tog-admob" ${adConfig.admob_enabled?'checked':''} onchange="adConfig.admob_enabled=this.checked"/>
+        <span class="ts-slider"></span>
+      </label>
+    </div>
+    <div class="ad-id-row"><label>Banner Ad ID</label><input id="admob-banner" value="${adConfig.admob_banner_id}" placeholder="ca-app-pub-XXXX/XXXX"/></div>
+    <div class="ad-id-row"><label>Interstitial Ad ID</label><input id="admob-inter" value="${adConfig.admob_interstitial_id}" placeholder="ca-app-pub-XXXX/XXXX"/></div>
+    <div class="ad-id-row"><label>Rewarded Ad ID</label><input id="admob-rew" value="${adConfig.admob_rewarded_id}" placeholder="ca-app-pub-XXXX/XXXX"/></div>
+  </div>
+
+  <!-- AppLovin -->
+  <div class="ad-section">
+    <div class="ad-section-title">🦁 AppLovin Settings</div>
+    <div class="toggle-row">
+      <div class="tr-info"><div class="tr-label">AppLovin Network</div><div class="tr-sub">Enable/Disable all AppLovin ads instantly</div></div>
+      <label class="toggle-switch">
+        <input type="checkbox" id="tog-apl" ${adConfig.applovin_enabled?'checked':''} onchange="adConfig.applovin_enabled=this.checked"/>
+        <span class="ts-slider"></span>
+      </label>
+    </div>
+    <div class="ad-id-row"><label>Banner Ad ID</label><input id="apl-banner" value="${adConfig.applovin_banner_id}" placeholder="YOUR_APPLOVIN_BANNER_ID"/></div>
+    <div class="ad-id-row"><label>Interstitial Ad ID</label><input id="apl-inter" value="${adConfig.applovin_interstitial_id}" placeholder="YOUR_APPLOVIN_INTER_ID"/></div>
+    <div class="ad-id-row"><label>Rewarded Ad ID</label><input id="apl-rew" value="${adConfig.applovin_rewarded_id}" placeholder="YOUR_APPLOVIN_REW_ID"/></div>
+  </div>
+
+  <!-- Reward & Frequency -->
+  <div class="ad-section">
+    <div class="ad-section-title">💰 Reward & Frequency Settings</div>
+    <div class="reward-input-row">
+      <div class="ri-label">Reward per Task</div>
+      <input class="ri-input" id="task-reward" type="number" value="${adConfig.task_reward}" min="0.001" max="1" step="0.001"/>
+      <div class="ri-unit">$ USD</div>
+    </div>
+    <div class="reward-input-row">
+      <div class="ri-label">Interstitial Frequency</div>
+      <input class="ri-input" id="int-freq" type="number" value="${adConfig.interstitial_freq}" min="1" max="50" step="1"/>
+      <div class="ri-unit">tasks</div>
+    </div>
+    <div style="padding:0 14px 4px;font-size:11px;color:var(--t3)">Show interstitial after every N tasks. Current: every ${adConfig.interstitial_freq} tasks.</div>
+  </div>
+
+  <button class="btn-save-ad" onclick="saveAdConfig()">💾 Save All Settings — Apply Immediately</button>
+  <div style="height:20px"></div>`;
+}
+
+function saveAdConfig(){
+  adConfig.admob_enabled   = document.getElementById('tog-admob').checked;
+  adConfig.applovin_enabled= document.getElementById('tog-apl').checked;
+  adConfig.admob_banner_id        = document.getElementById('admob-banner').value.trim();
+  adConfig.admob_interstitial_id  = document.getElementById('admob-inter').value.trim();
+  adConfig.admob_rewarded_id      = document.getElementById('admob-rew').value.trim();
+  adConfig.applovin_banner_id     = document.getElementById('apl-banner').value.trim();
+  adConfig.applovin_interstitial_id= document.getElementById('apl-inter').value.trim();
+  adConfig.applovin_rewarded_id   = document.getElementById('apl-rew').value.trim();
+  adConfig.task_reward    = parseFloat(document.getElementById('task-reward').value)||0.005;
+  adConfig.interstitial_freq= parseInt(document.getElementById('int-freq').value)||5;
+  saveAll();
+  buildTaskList(); // rebuild tasks with new reward value
+  toast('✅ Ad & Reward settings saved! App updated.','success');
+}
+
+/* ════════════════════════════════════════
+   ADSTERRA INTERSTITIAL
+════════════════════════════════════════ */
+var _itimer=null;
+function showIntAd(){
+  var o=document.getElementById('intad-ovl');
+  var b=document.getElementById('intad-close-btn');
+  var t=document.getElementById('intad-timer');
+  if(!o)return;
+  o.style.display='flex';
+  b.disabled=true; b.style.background='#1e293b'; b.style.color='#64748b';
+  var s=5; t.textContent='\u23F3 '+s+'s';
+  if(_itimer)clearInterval(_itimer);
+  _itimer=setInterval(function(){
+    s--;
+    if(s>0){t.textContent='\u23F3 '+s+'s';}
+    else{
+      clearInterval(_itimer);
+      t.textContent='\u2705 Done';
+      b.disabled=false;
+      b.style.background='#16a34a';
+      b.style.color='#fff';
+    }
+  },1000);
+}
+function closeIntAd(){
+  var o=document.getElementById('intad-ovl');
+  if(o)o.style.display='none';
+  if(_itimer)clearInterval(_itimer);
+}
+
+/* ════════════════════════════════════════
+   LONG PRESS PROFILE → ADMIN PIN
+════════════════════════════════════════ */
+let lpT=null;
+const profileBni=document.querySelector('[data-tab="profile"]');
+if(profileBni){
+  const lpStart=()=>{lpT=setTimeout(openAdminPin,5000);};
+  const lpEnd=()=>{clearTimeout(lpT);};
+  profileBni.addEventListener('mousedown',lpStart);
+  profileBni.addEventListener('mouseup',lpEnd);
+  profileBni.addEventListener('mouseleave',lpEnd);
+  profileBni.addEventListener('touchstart',lpStart,{passive:true});
+  profileBni.addEventListener('touchend',lpEnd);
+  profileBni.addEventListener('touchcancel',lpEnd);
+}
+</script>
+</body>
+</html>
